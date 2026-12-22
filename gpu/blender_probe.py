@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""量 Cycles 在 CPU / CUDA / OPTIX 上的耗时，并确认显卡真的被启用。用法: python blender_probe.py <CPU|CUDA|OPTIX|EEVEE> <输出png>"""
+"""量 Cycles 在 CPU / CUDA / OPTIX 上的耗时（渲染与降噪分开），并确认显卡真的被启用。用法: python blender_probe.py <CPU|CUDA|OPTIX|EEVEE> <输出png>"""
 import bpy, sys, time, os
 want, out = sys.argv[-2], os.path.abspath(sys.argv[-1])
 bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene
@@ -19,9 +19,16 @@ else:
         used = [d.name for d in p.devices if d.use]
         if not used: sys.exit(f'没有可用的 {want} 设备')   # 不允许静默退回 CPU
         s.cycles.device = 'GPU'
-t = []
-for _ in range(2):                                        # 第一次含内核编译/加载，第二次才是稳定耗时
-    a = time.time(); bpy.ops.render.render(write_still=True); t.append(round(time.time() - a, 2))
+t = {}
+def shot(tag):
+    a = time.time(); bpy.ops.render.render(write_still=True); t[tag] = round(time.time() - a, 2); print('SHOT', want, tag, t[tag], flush=True)
+if want == 'EEVEE': shot('first'); shot('second')
+else:
+    # 默认开着的降噪跑在 CPU 上，会盖过显卡的提速，所以分开量。第一次含内核编译/加载，不算稳定耗时
+    s.cycles.use_denoising = False
+    if want != 'CPU': shot('first')
+    shot('render'); s.cycles.use_denoising = True; s.cycles.denoiser = 'OPENIMAGEDENOISE'; s.cycles.denoising_use_gpu = False; shot('render+cpu_denoise')
+    if want != 'CPU': s.cycles.denoising_use_gpu = True; shot('gpu_denoise_first'); shot('render+gpu_denoise')
 i = bpy.data.images.load(out); px = list(i.pixels)[::401]
 if max(px) - min(px) < .05: sys.exit('画面空白')
-print('PROBE', want, used, 'first/second s', t)
+print('PROBE', want, used, 'cores', os.cpu_count(), t)
