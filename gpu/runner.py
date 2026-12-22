@@ -36,4 +36,18 @@ def main():
         with open(f + '.tmp', 'w') as o: json.dump(dict(key=key, id=u['id'], ok=code == 0, flaky=code == 0 and len(tries) > 1, tries=tries), o, ensure_ascii=False)
         os.replace(f + '.tmp', f); pack(); print(u['id'], 'ok' if code == 0 else 'FAIL', 'tries', len(tries), flush=True)
     print('ALLDONE', flush=True)
-main()
+def release():
+    """正常时驱动取完结果就会关机。宽限期过了机器还在，说明本地没人管了：自己释放，免得空转扣费。"""
+    root = os.environ.get('JOBROOT', '/content')
+    try: wait = json.load(open(f'{root}/job/units.json')).get('release_after', 600)
+    except (OSError, ValueError): wait = 600
+    end = time.time() + wait
+    while time.time() < end: print('.', end='', flush=True); time.sleep(min(5, max(0, end - time.time())))
+    try:
+        from google.colab import runtime
+        print('RELEASE', flush=True); runtime.unassign()
+    except Exception as e: print('自动释放失败:', e, flush=True)
+try: main()
+except SystemExit: raise                               # 环境准备失败：立即退出，让驱动马上换机
+except BaseException as e: print('RUNNER_ERROR', repr(e), flush=True)
+release()

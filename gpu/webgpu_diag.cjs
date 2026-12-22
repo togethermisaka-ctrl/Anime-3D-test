@@ -13,10 +13,10 @@ const G={base,                                                   // 现用参数
  anglegl:swap('--use-angle=vulkan','--use-angle=gl-egl'),        // 猜测：ANGLE 与 Dawn 抢同一个 Vulkan 驱动
  nocomposite:[...base,'--disable-gpu-compositing']};             // 猜测：无窗口时合成器先丢了上下文
 // bench.html 自己会先问一次适配器，恰好掩盖"首次为空"；vrm.html 不会。vrm 组复现故障，vrmwarm 组先等适配器就绪再开页面
-G.vrm=G.vrmwarm=base;const pageName=group.startsWith('vrm')?'vrm.html':'bench.html';
+G.vrm=G.vrmwarm=base;G.vrmnocomp=G.nocomposite;const pageName=group.startsWith('vrm')?'vrm.html':'bench.html';
 if(!G[group])throw Error('未知参数组 '+group);
 const types={'.js':'text/javascript','.mjs':'text/javascript','.html':'text/html'};
-const srv=http.createServer((q,s)=>fs.readFile(p.join(root,decodeURIComponent(q.url.split('?')[0])),(e,d)=>{s.writeHead(e?404:200,{'content-type':types[p.extname(q.url.split('?')[0])]||'application/octet-stream'});s.end(d)}));
+const srv=http.createServer((q,s)=>fs.readFile(p.join(root,decodeURIComponent(q.url.split('?')[0])),(e,d)=>{if(/warm\.html/.test(q.url)){e=null;d='<!doctype html><title>warm</title>'}s.writeHead(e?404:200,{'content-type':types[p.extname(q.url.split('?')[0])]||'application/octet-stream'});s.end(d)}));
 // 只留与显卡有关的浏览器日志
 const keep=/gpu|vulkan|dawn|angle|egl|context|lost|crash|watchdog|sandbox/i;
 async function once(want,port){

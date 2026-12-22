@@ -1,5 +1,9 @@
-{"max_minutes": 15, "prep": "bash gpu/prep.sh",
+{"max_minutes": 25, "prep": "bash gpu/prep.sh",
  "files": ["starter/package.json", "starter/package-lock.json", "starter/vrm.html", "starter/out/p.vrm", "gpu/webgpu_diag.cjs", "gpu/prep.sh"],
  "units": [
-  {"id": "diag-vrm", "cmd": "node gpu/webgpu_diag.cjs vrm 10 $RESULTS/diag-vrm.runs.json", "seconds": 240, "tries": 1},
-  {"id": "diag-vrmwarm", "cmd": "node gpu/webgpu_diag.cjs vrmwarm 10 $RESULTS/diag-vrmwarm.runs.json", "seconds": 240, "tries": 1}]}
+  {"id": "diag-vrm-a", "cmd": "node gpu/webgpu_diag.cjs vrm 15 $RESULTS/diag-vrm-a.runs.json", "seconds": 240, "tries": 1},
+  {"id": "diag-vrmwarm-a", "cmd": "node gpu/webgpu_diag.cjs vrmwarm 15 $RESULTS/diag-vrmwarm-a.runs.json", "seconds": 240, "tries": 1},
+  {"id": "diag-vrmnocomp-a", "cmd": "node gpu/webgpu_diag.cjs vrmnocomp 15 $RESULTS/diag-vrmnocomp-a.runs.json", "seconds": 240, "tries": 1},
+  {"id": "diag-vrm-b", "cmd": "node gpu/webgpu_diag.cjs vrm 15 $RESULTS/diag-vrm-b.runs.json", "seconds": 240, "tries": 1},
+  {"id": "diag-vrmwarm-b", "cmd": "node gpu/webgpu_diag.cjs vrmwarm 15 $RESULTS/diag-vrmwarm-b.runs.json", "seconds": 240, "tries": 1},
+  {"id": "diag-vrmnocomp-b", "cmd": "node gpu/webgpu_diag.cjs vrmnocomp 15 $RESULTS/diag-vrmnocomp-b.runs.json", "seconds": 240, "tries": 1}]}
