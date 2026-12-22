@@ -1,0 +1,1 @@
+{"key": "589a5ff6b0948a94f02e7a180225369e012e5898d9d63bafa404a720288d2a24", "id": "diag-vrm-a", "ok": true, "flaky": false, "tries": [{"code": 0, "s": 81.5, "log": "DIAG vrm {\"webgpu:ok\":13,\"webgl2:error\":2,\"webgl2:ok\":12,\"webgpu:fallback\":2,\"webgl2:fail\":1} 平均每次 2.7s\n"}]}

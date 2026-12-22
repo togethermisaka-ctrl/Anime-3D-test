@@ -1,0 +1,1 @@
+{"key": "c0338b0517fdc173d28c8eb4468dce17f8752402f054dfb0ab3f82398dc0832e", "id": "diag-vrmnocomp-b", "ok": true, "flaky": false, "tries": [{"code": 0, "s": 62.9, "log": "DIAG vrmnocomp {\"webgpu:ok\":15,\"webgl2:ok\":15} 平均每次 2.1s\n"}]}

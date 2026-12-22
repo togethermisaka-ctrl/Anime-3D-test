@@ -1,0 +1,9 @@
+{"max_minutes": 25, "prep": "bash gpu/prep.sh",
+ "files": ["starter/package.json", "starter/package-lock.json", "starter/bench.html", "gpu/webgpu_diag.cjs", "gpu/prep.sh"],
+ "units": [
+  {"id": "diag-base", "cmd": "node gpu/webgpu_diag.cjs base 10 $RESULTS/diag-base.runs.json", "seconds": 180, "tries": 1},
+  {"id": "diag-nowatchdog", "cmd": "node gpu/webgpu_diag.cjs nowatchdog 10 $RESULTS/diag-nowatchdog.runs.json", "seconds": 180, "tries": 1},
+  {"id": "diag-nosandbox", "cmd": "node gpu/webgpu_diag.cjs nosandbox 10 $RESULTS/diag-nosandbox.runs.json", "seconds": 180, "tries": 1},
+  {"id": "diag-inprocess", "cmd": "node gpu/webgpu_diag.cjs inprocess 10 $RESULTS/diag-inprocess.runs.json", "seconds": 180, "tries": 1},
+  {"id": "diag-anglegl", "cmd": "node gpu/webgpu_diag.cjs anglegl 10 $RESULTS/diag-anglegl.runs.json", "seconds": 180, "tries": 1},
+  {"id": "diag-nocomposite", "cmd": "node gpu/webgpu_diag.cjs nocomposite 10 $RESULTS/diag-nocomposite.runs.json", "seconds": 180, "tries": 1}]}

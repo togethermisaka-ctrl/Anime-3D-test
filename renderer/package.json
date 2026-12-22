@@ -1,0 +1,11 @@
+{
+  "name": "tsl-anime-character",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Anime character shading in TSL for three.js (WebGPU with WebGL 2 fallback).",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": ["src"],
+  "license": "Apache-2.0",
+  "peerDependencies": { "three": "0.188.0" }
+}

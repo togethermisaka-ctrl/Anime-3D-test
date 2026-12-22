@@ -1,0 +1,1 @@
+{"key": "bd2e54470531b9a872ac995ed7dad7c827577ceb773d20c7e3ad571895622f7e", "id": "diag-anglegl", "ok": true, "flaky": false, "tries": [{"code": 0, "s": 175.8, "log": "DIAG anglegl {\"webgpu:ok\":10,\"webgl2:fail\":10} 平均每次 8.8s\n"}]}

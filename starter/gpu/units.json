@@ -1,7 +1,0 @@
-{"max_minutes": 15, "prep": "bash gpu/prep.sh",
- "files": ["one.cjs", "vrm.html", "bench.html", "out/p.vrm", "gpu/prep.sh"],
- "units": [
-  {"id": "bench-webgpu", "cmd": "node one.cjs bench.html webgpu", "seconds": 60},
-  {"id": "bench-webgl2", "cmd": "node one.cjs bench.html webgl2", "seconds": 60},
-  {"id": "vrm-webgpu", "cmd": "node one.cjs vrm.html webgpu $RESULTS/vrm-webgpu.bin", "seconds": 60},
-  {"id": "vrm-webgl2", "cmd": "node one.cjs vrm.html webgl2 $RESULTS/vrm-webgl2.bin", "seconds": 60}]}

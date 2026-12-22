@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TSL 二次元角色渲染演示</title>
+<meta name="claude:search" content="浏览器里的三维二次元角色头部渲染演示，蓝色短发、蓝色大眼。可以拖动旋转，用转盘改变光照方向，逐项开关 Ramp 明暗、面部 SDF 阴影、描边、眼睛视差、头发高光、边缘光和色调映射，并显示实时帧率与 WebGPU / WebGL 2 后端。anime toon cel shader demo, three.js TSL.">
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;background:#cfd6e4;overflow:hidden;font:13px/1.5 system-ui,sans-serif;color:#1d2433}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  #hud{position:fixed;left:12px;top:12px;background:#ffffffd9;border-radius:8px;padding:8px 12px;max-width:min(320px,60vw)}
+  #hud b{font-size:15px;font-variant-numeric:tabular-nums} #msg:not(:empty){color:#a12b2b;margin-top:4px}
+  #dial{position:fixed;left:16px;bottom:16px;width:120px;height:120px;border-radius:50%;background:#ffffffb3;touch-action:none;cursor:grab}
+  #dial i{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:#ff9d3c;box-shadow:0 0 0 3px #fff}
+  #dial::after{content:"光";position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#66708a}
+  footer{position:fixed;left:152px;bottom:16px;color:#5a647c;font-size:12px}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.webgpu.js","three/webgpu":"./vendor/three/build/three.webgpu.js","three/tsl":"./vendor/three/build/three.tsl.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><b id="fps">载入中…</b><div id="info"></div><div id="msg" role="status"></div></div>
+<div id="dial" role="slider" aria-label="光照方向" aria-valuemin="-180" aria-valuemax="180" aria-valuenow="0" tabindex="0"><i></i></div>
+<footer>头部拓扑：Human Base Meshes（Julien Kaspar，CC0）</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

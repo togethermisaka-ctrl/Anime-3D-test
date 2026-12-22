@@ -1,0 +1,1 @@
+{"key": "e491543124c7f493bb27bf5f637c06c916ecdc1faab6c9b8cd0329c70d0f6463", "id": "diag-nowatchdog", "ok": true, "flaky": false, "tries": [{"code": 0, "s": 35.4, "log": "DIAG nowatchdog {\"webgpu:ok\":10,\"webgl2:ok\":10} 平均每次 1.8s\n"}]}

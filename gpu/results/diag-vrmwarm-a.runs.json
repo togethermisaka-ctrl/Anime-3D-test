@@ -1,0 +1,840 @@
+{
+ "group": "vrmwarm",
+ "args": [
+  "--no-sandbox",
+  "--ignore-gpu-blocklist",
+  "--enable-gpu",
+  "--enable-unsafe-webgpu",
+  "--enable-features=Vulkan",
+  "--use-angle=vulkan",
+  "--disable-vulkan-surface"
+ ],
+ "sum": {
+  "webgpu:ok": 15,
+  "webgl2:ok": 15
+ },
+ "runs": [
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 374
+   },
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.6
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "[.WebGL-0x8d4001a6e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 246
+   },
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.9
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 191
+   },
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.2
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "[.WebGL-0x2764001a6800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 586
+   },
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.7
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 261
+   },
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "[.WebGL-0xb7c001aa800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 385
+   },
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 3.1
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 553
+   },
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 3
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "[.WebGL-0x1e3c001a2000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 140
+   },
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.9
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 387
+   },
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "[.WebGL-0x2654001a1400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 171
+   },
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.9
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 1,
+    "ms": 22
+   },
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.9
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "[.WebGL-0x34001a2000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 146
+   },
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.9
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 424
+   },
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 3.1
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "[.WebGL-0xbd4001a2000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 717
+   },
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 3
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 196
+   },
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "[.WebGL-0x2e8c001a1400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 209
+   },
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.8
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 123
+   },
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x30d4001a6200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 1,
+    "ms": 37
+   },
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.8
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 115
+   },
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.9
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "[.WebGL-0x34c4001a5c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 300
+   },
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.8
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 570
+   },
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.7
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "[.WebGL-0x264c001a2000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 287
+   },
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.8
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 183
+   },
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "[.WebGL-0x3fdc001a2000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 221
+   },
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.9
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 282
+   },
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 3
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "[.WebGL-0x3ad4001a2000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 636
+   },
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 3
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 643
+   },
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.8
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x2fc001a6200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 1,
+    "ms": 32
+   },
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.9
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 152
+   },
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.9
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "[.WebGL-0x23c001a2c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "warm": {
+    "tries": 2,
+    "ms": 114
+   },
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.9
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"key": "fad0f42e3e4458dab5994623f9d93e4bd0b2fdafc26188b478587e02f6cbe47d", "id": "vrm-webgpu", "ok": true, "flaky": false, "tries": [{"code": 0, "s": 9.6, "log": "vrm.html webgpu {\"be\":\"webgpu\",\"colors\":23,\"jawDiffPx\":12864,\"mat\":[\"MToonNodeMaterial\"],\"expr\":[\"eyeBlinkLeft\",\"jawOpen\"]}\n"}]}

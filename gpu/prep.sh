@@ -3,8 +3,9 @@ export DEBIAN_FRONTEND=noninteractive
 # 必须串行：apt 与 playwright --with-deps 同时跑会抢 dpkg 锁
 apt-get -qq update || true
 apt-get -qq install -y libvulkan1 vulkan-tools
-npm init -y >/dev/null
-npm i --no-audit --no-fund three@0.188.0 @pixiv/three-vrm@3.6.1 playwright
+cd starter                                             # one.cjs 从 starter/node_modules 取依赖并对外提供
+npm ci --no-audit --no-fund
+npm i --no-save --no-audit --no-fund playwright@1.63.0
 npx playwright install-deps chromium
 npx playwright install chromium | grep -v % || true
 if ! find /usr/share/vulkan /etc/vulkan -name 'nvidia_icd*' 2>/dev/null | grep -q .; then

@@ -1,0 +1,1 @@
+{"key": "31f92091c5d46bae41452c281ceda851185425e4123d3fd853a840aa77c6e265", "id": "diag-nosandbox", "ok": true, "flaky": false, "tries": [{"code": 0, "s": 36.6, "log": "DIAG nosandbox {\"webgpu:ok\":10,\"webgl2:ok\":10} 平均每次 1.8s\n"}]}

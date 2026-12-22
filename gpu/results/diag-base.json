@@ -1,0 +1,1 @@
+{"key": "340ed4ebead59162448c63bfe40480de1dd4ba126099e59cb77c75e672c9e5ff", "id": "diag-base", "ok": true, "flaky": false, "tries": [{"code": 0, "s": 38.0, "log": "DIAG base {\"webgpu:ok\":10,\"webgl2:ok\":10} 平均每次 1.9s\n"}]}

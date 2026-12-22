@@ -1,0 +1,1 @@
+{"key": "5f19da3ec87b028b82ec5a0afa6fe742bba9c4321833ac59e4a75d4d3884bd5f", "id": "bench-webgl2", "ok": true, "flaky": false, "tries": [{"code": 0, "s": 3.8, "log": "bench.html webgl2 {\"be\":\"webgl2\",\"info\":{\"vendor\":\"nvidia\",\"arch\":\"turing\",\"desc\":\"\",\"fallback\":false,\"f16\":false,\"ts\":true},\"tri\":199680,\"ms1080pMSAA4\":\"1.37\"}\n"}]}

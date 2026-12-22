@@ -1,0 +1,417 @@
+{
+ "group": "nosandbox",
+ "args": [
+  "--no-sandbox",
+  "--ignore-gpu-blocklist",
+  "--enable-gpu",
+  "--enable-unsafe-webgpu",
+  "--enable-features=Vulkan",
+  "--use-angle=vulkan",
+  "--disable-vulkan-surface",
+  "--disable-gpu-sandbox"
+ ],
+ "sum": {
+  "webgpu:ok": 10,
+  "webgl2:ok": 10
+ },
+ "runs": [
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "page": {
+    "be": "webgpu",
+    "info": {
+     "vendor": "nvidia",
+     "arch": "turing",
+     "desc": "",
+     "fallback": false,
+     "f16": false,
+     "ts": true
+    },
+    "tri": 199680,
+    "ms1080pMSAA4": "0.45"
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.7
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "page": {
+    "be": "webgl2",
+    "info": {
+     "vendor": "nvidia",
+     "arch": "turing",
+     "desc": "",
+     "fallback": false,
+     "f16": false,
+     "ts": true
+    },
+    "tri": 199680,
+    "ms1080pMSAA4": "1.11"
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.3
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists."
+   ],
+   "page": {
+    "be": "webgpu",
+    "tri": 199680,
+    "ms1080pMSAA4": "0.44"
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.3
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "page": {
+    "be": "webgl2",
+    "info": {
+     "vendor": "nvidia",
+     "arch": "turing",
+     "desc": "",
+     "fallback": false,
+     "f16": false,
+     "ts": true
+    },
+    "tri": 199680,
+    "ms1080pMSAA4": "0.83"
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.5
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists."
+   ],
+   "page": {
+    "be": "webgpu",
+    "tri": 199680,
+    "ms1080pMSAA4": "0.48"
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.6
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "page": {
+    "be": "webgl2",
+    "info": {
+     "vendor": "nvidia",
+     "arch": "turing",
+     "desc": "",
+     "fallback": false,
+     "f16": false,
+     "ts": true
+    },
+    "tri": 199680,
+    "ms1080pMSAA4": "0.83"
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.6
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "page": {
+    "be": "webgpu",
+    "info": {
+     "vendor": "nvidia",
+     "arch": "turing",
+     "desc": "",
+     "fallback": false,
+     "f16": false,
+     "ts": true
+    },
+    "tri": 199680,
+    "ms1080pMSAA4": "0.45"
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.5
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "page": {
+    "be": "webgl2",
+    "info": {
+     "vendor": "nvidia",
+     "arch": "turing",
+     "desc": "",
+     "fallback": false,
+     "f16": false,
+     "ts": true
+    },
+    "tri": 199680,
+    "ms1080pMSAA4": "0.83"
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.5
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "page": {
+    "be": "webgpu",
+    "info": {
+     "vendor": "nvidia",
+     "arch": "turing",
+     "desc": "",
+     "fallback": false,
+     "f16": false,
+     "ts": true
+    },
+    "tri": 199680,
+    "ms1080pMSAA4": "0.51"
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.6
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists."
+   ],
+   "page": {
+    "be": "webgl2",
+    "tri": 199680,
+    "ms1080pMSAA4": "1.11"
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.4
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists."
+   ],
+   "page": {
+    "be": "webgpu",
+    "tri": 199680,
+    "ms1080pMSAA4": "0.45"
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.2
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "page": {
+    "be": "webgl2",
+    "info": {
+     "vendor": "nvidia",
+     "arch": "turing",
+     "desc": "",
+     "fallback": false,
+     "f16": false,
+     "ts": true
+    },
+    "tri": 199680,
+    "ms1080pMSAA4": "0.83"
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.6
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "page": {
+    "be": "webgpu",
+    "info": {
+     "vendor": "nvidia",
+     "arch": "turing",
+     "desc": "",
+     "fallback": false,
+     "f16": false,
+     "ts": true
+    },
+    "tri": 199680,
+    "ms1080pMSAA4": "0.45"
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.6
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "page": {
+    "be": "webgl2",
+    "info": {
+     "vendor": "nvidia",
+     "arch": "turing",
+     "desc": "",
+     "fallback": false,
+     "f16": false,
+     "ts": true
+    },
+    "tri": 199680,
+    "ms1080pMSAA4": "0.83"
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.5
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "page": {
+    "be": "webgpu",
+    "info": {
+     "vendor": "nvidia",
+     "arch": "turing",
+     "desc": "",
+     "fallback": false,
+     "f16": false,
+     "ts": true
+    },
+    "tri": 199680,
+    "ms1080pMSAA4": "0.46"
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.6
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists."
+   ],
+   "page": {
+    "be": "webgl2",
+    "tri": 199680,
+    "ms1080pMSAA4": "0.83"
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.6
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "page": {
+    "be": "webgpu",
+    "info": {
+     "vendor": "nvidia",
+     "arch": "turing",
+     "desc": "",
+     "fallback": false,
+     "f16": false,
+     "ts": true
+    },
+    "tri": 199680,
+    "ms1080pMSAA4": "0.43"
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.7
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "page": {
+    "be": "webgl2",
+    "info": {
+     "vendor": "nvidia",
+     "arch": "turing",
+     "desc": "",
+     "fallback": false,
+     "f16": false,
+     "ts": true
+    },
+    "tri": 199680,
+    "ms1080pMSAA4": "1.11"
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.4
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists."
+   ],
+   "page": {
+    "be": "webgpu",
+    "tri": 199680,
+    "ms1080pMSAA4": "0.49"
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.3
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "page": {
+    "be": "webgl2",
+    "info": {
+     "vendor": "nvidia",
+     "arch": "turing",
+     "desc": "",
+     "fallback": false,
+     "f16": false,
+     "ts": true
+    },
+    "tri": 199680,
+    "ms1080pMSAA4": "0.83"
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.6
+  }
+ ]
+}

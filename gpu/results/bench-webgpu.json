@@ -1,0 +1,1 @@
+{"key": "1c146f564ac9417444fee85eeed3790e8469b3a5712489fc81073ee01c4617f4", "id": "bench-webgpu", "ok": true, "flaky": false, "tries": [{"code": 0, "s": 4.6, "log": "bench.html webgpu {\"be\":\"webgpu\",\"info\":{\"vendor\":\"nvidia\",\"arch\":\"turing\",\"desc\":\"\",\"fallback\":false,\"f16\":false,\"ts\":true},\"tri\":199680,\"ms1080pMSAA4\":\"0.94\"}\n"}]}

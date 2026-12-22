@@ -1,0 +1,1 @@
+{"key": "d023e5ac9d78f0c92ed15451283769ba8b205c10f5ad5b5e6ea616c7d4daf6cb", "id": "diag-nocomposite", "ok": true, "flaky": false, "tries": [{"code": 0, "s": 37.0, "log": "DIAG nocomposite {\"webgpu:ok\":10,\"webgl2:ok\":10} 平均每次 1.8s\n"}]}
