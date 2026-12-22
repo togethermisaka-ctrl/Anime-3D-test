@@ -9,7 +9,7 @@ const add = f => {
   fs.mkdirSync(path.dirname(to), { recursive: true }); fs.writeFileSync(to, src);
   for (const [, s] of src.matchAll(/^(?:import|export)[^'"]*?from\s*['"]([^'"]+)['"]/gm)) add(s.startsWith('.') ? path.posix.join(path.posix.dirname(f), s) : bare[s] ?? 'examples/jsm/' + s.replace('three/addons/', ''));
 };
-for (const f of fs.readdirSync(path.join(D, 'src'))) for (const [, s] of fs.readFileSync(path.join(D, 'src', f), 'utf8').matchAll(/from\s*['"](three[^'"]*)['"]/g)) add(bare[s] ?? 'examples/jsm/' + s.replace('three/addons/', ''));
+for (const k of ['src', 'renderer']) for (const f of fs.readdirSync(path.join(D, k))) for (const [, s] of fs.readFileSync(path.join(D, k, f), 'utf8').matchAll(/from\s*['"](three[^'"]*)['"]/g)) add(bare[s] ?? 'examples/jsm/' + s.replace('three/addons/', ''));
 fs.copyFileSync(path.join(T, 'LICENSE'), path.join(D, 'vendor/three/LICENSE')); fs.copyFileSync(path.join(APP, '../LICENSE'), path.join(D, 'LICENSE'));
 const size = d => fs.readdirSync(d, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? size(path.join(d, e.name)) : fs.statSync(path.join(d, e.name)).size), 0);
 console.log('dist', (size(D) / 1e6).toFixed(1) + ' MB，three 文件', [...seen].join(' '));

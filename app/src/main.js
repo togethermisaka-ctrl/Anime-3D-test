@@ -7,7 +7,11 @@ import { loadCharacter } from './character.js';
 const q = new URLSearchParams(location.search), test = q.has('test'), $ = id => document.getElementById(id);
 const say = t => { $('msg').textContent = t; };
 try {
-  const canvas = $('c'), { renderer, backend, adapterTries } = await createRenderer({ canvas, forceWebGL: q.get('backend') === 'webgl2' });
+  const canvas = $('c'), { renderer, backend, adapterTries } = await createRenderer({ canvas, forceWebGL: q.get('backend') === 'webgl2', onLost: info => {
+    if (info.reason === 'destroyed' || test) return;
+    if (q.get('backend') === 'webgl2') { say('显卡连接断开了，请刷新页面。'); return; }
+    location.search = '?backend=webgl2&lost=1';                       // WebGPU 设备丢了：换 WebGL 2 重开，不留白屏
+  } });
   const scene = new Scene(), camera = new PerspectiveCamera(24, 1, .05, 20), u = createCharacterUniforms(), pipe = new CharacterPipeline(renderer, u);
   const char = await loadCharacter(u, pipe); scene.add(char.root);
   const light = { yaw: 35, pitch: 25 }, TARGET = [0, -.055, 0];
@@ -59,9 +63,10 @@ try {
     const dial = $('dial'), aim = e => { const b = dial.getBoundingClientRect(); setLight(MathUtils.radToDeg(Math.atan2(e.clientX - b.x - b.width / 2, e.clientY - b.y - b.height / 2))); };
     dial.addEventListener('pointerdown', e => { dial.setPointerCapture(e.pointerId); aim(e); }); dial.addEventListener('pointermove', e => { if (dial.hasPointerCapture(e.pointerId)) aim(e); });
     dial.addEventListener('keydown', e => { const d = { ArrowLeft: -5, ArrowRight: 5 }[e.key]; if (d) { setLight(MathUtils.euclideanModulo(light.yaw + d + 180, 360) - 180); e.preventDefault(); } });
-    const fit = () => { renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight, false); const r = renderer.getPixelRatio(); pipe.setSize(Math.round(innerWidth * r), Math.round(innerHeight * r)); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); $('info').textContent = `${backend === 'webgpu' ? 'WebGPU' : 'WebGL 2'} · ${pipe.mainRT.width}×${pipe.mainRT.height}`; };
+    const fit = () => { const near = Math.max(1, .82 / (innerWidth / innerHeight)); if (fit.near !== near) { camera.position.sub(ctl.target).multiplyScalar(near / (fit.near ?? 1)).add(ctl.target); fit.near = near; }   // 竖屏要退远，否则头超出画面
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight, false); const r = renderer.getPixelRatio(); pipe.setSize(Math.round(innerWidth * r), Math.round(innerHeight * r)); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); $('info').textContent = `${backend === 'webgpu' ? 'WebGPU' : 'WebGL 2'} · ${pipe.mainRT.width}×${pipe.mainRT.height}`; };
     addEventListener('resize', fit); fit();
-    if (backend !== 'webgpu' && q.get('backend') !== 'webgl2') say('这个浏览器用不了 WebGPU，已改用 WebGL 2。');
+    if (q.has('lost')) say('WebGPU 运行中断，已改用 WebGL 2。'); else if (backend !== 'webgpu' && q.get('backend') !== 'webgl2') say('这个浏览器用不了 WebGPU，已改用 WebGL 2。');
     let n = 0, t0 = performance.now(), last = t0;
     renderer.setAnimationLoop(t => {
       const dt = Math.min((t - last) / 1000, .1); last = t; if (state.spin) setLight(MathUtils.euclideanModulo(light.yaw + dt * 40 + 180, 360) - 180); if (state.turn) char.root.rotation.y += dt * .6;

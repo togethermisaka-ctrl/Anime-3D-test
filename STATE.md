@@ -2,17 +2,15 @@
 
 接手前先读 `docs/plan.md`，尤其是 §3（本地 + Colab、防断联）和 §11（执行规则）。
 
-- **当前里程碑**：M0 地基已完成；下一个是 M1 渲染器演示（plan §8）
-- **最后通过的检查**
-  - 本地与 CI：`starter/setup.sh`、`tests/test_gpu.py`（10 个场景）
-  - 真机 T4：`gpu/units.json` 4/4 一次通过，两后端 0 像素差异；`gpu/units-blender.json` 4/4；途中关机能续跑；本地驱动被杀后机器自己释放
-- **M0 结论**：T4 OptiX 单张 1.2 秒（Colab CPU 43 秒），必须关掉降噪或用 GPU 降噪；WebGPU 不稳定已用 `--disable-gpu-compositing` 解决，见 `docs/webgpu-colab.md`
-- **正在做**：无。Colab 已退出登录，没有机器在运行
+- **当前里程碑**：M1 渲染器演示，本地部分已完成，**Colab 批次和用户设备的帧率还没有**，所以未完成
+- **最后通过的检查**（本机软件渲染）：`tests/test_renderer.cjs` 18 项、`tests/test_page.cjs` 3 项、`starter/setup.sh`、`tests/test_gpu.py`
+- **已做**：效果 1–5、8、10，各带开关和调试视图；CC0 演示头；演示页；丢设备自动换 WebGL 2
+- **正在做**：等用户授权 Colab
 - **下一步**（都在仓库根目录运行）
-  1. 新容器先跑 `starter/setup.sh` 和 `python3 tests/test_gpu.py`（可同时跑）
-  2. 取 Blender Human Base Meshes v1.4.1，核对随附许可证并记入 `docs/licenses.md`，用脚本导出 `GEO-head_stylized`
-  3. 在 `/renderer` 按 plan §6.3 的顺序实现效果 1–5、8、10；初始化时要自己重试 `requestAdapter()`
-  4. 攒够一批再请用户授权 Colab（plan §3.4），开机前先 `colab sessions`
+  1. 新容器先跑 `starter/setup.sh`、`npm ci --prefix app && node app/build.mjs`、上面的测试
+  2. 请用户授权 Colab（plan §3.4），`colab sessions` 查遗留，再跑 `python3 gpu/gpu.py gpu/units-m1.json`（20 个单元：验收、页面、性能、两后端 × 8 视角 × 12 光向 × 逐项开关、转台视频）
+  3. 用户在自己的电脑和手机上打开演示页，回报左上角的后端与帧率
+  4. 用户同意后公开：演示页、npm 包（包名未定）、文章《面部 SDF 用 TSL 怎么写》
 
 ## 等用户决定
 - 语核酱模型与贴图的许可证（代码已定：Apache-2.0，Blender 脚本 GPL-3.0-or-later）

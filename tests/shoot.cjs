@@ -5,9 +5,9 @@ const { chromium } = require(require.resolve('playwright', { paths: [root + '/st
 const COMMON = ['--no-sandbox', '--enable-unsafe-webgpu', '--enable-features=Vulkan'];
 const args = b => process.env.GPU ? [...COMMON, '--ignore-gpu-blocklist', '--enable-gpu', '--use-angle=vulkan', '--disable-vulkan-surface', '--disable-gpu-compositing']   // 最后一项见 docs/webgpu-colab.md
   : b === 'webgl2' ? ['--no-sandbox', '--use-angle=swiftshader'] : [...COMMON, '--use-vulkan=swiftshader', '--use-webgpu-adapter=swiftshader'];
-async function open(backend, { query = 'test', dir = null } = {}) {
+async function open(backend, { query = 'test', dir = null, headed = false } = {}) {
   const { serve } = await import(path.join(root, 'app/serve.mjs')), srv = await serve(0, dir);
-  const b = await chromium.launch({ ...(process.env.GPU ? { channel: 'chromium' } : {}), args: args(backend) }), logs = [];
+  const b = await chromium.launch({ headless: !headed, ...(process.env.GPU ? { channel: 'chromium' } : {}), args: args(backend) }), logs = [];
   const close = async () => { await b.close().catch(() => {}); srv.close(); };
   try {
     const page = await b.newPage({ viewport: { width: 1280, height: 720 } });

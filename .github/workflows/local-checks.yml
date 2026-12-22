@@ -24,3 +24,16 @@ jobs:
       - run: starter/setup.sh
       - if: always()
         run: tail -20 starter/out/blender.log
+  renderer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          npm ci --prefix app --no-audit --no-fund
+          npm i --no-save --no-package-lock --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+          sudo apt-get -qq install -y xvfb
+      - run: node app/build.mjs
+      - run: node tests/test_renderer.cjs
+      - run: xvfb-run -a node tests/test_page.cjs
