@@ -1,0 +1,1 @@
+{"key": "ccd8eb60390bfaa4586e9ff1439ba8efeaa1d13ea1148aea0306a1a487d845f9", "id": "bench-webgpu", "ok": true, "flaky": false, "tries": [{"code": 0, "s": 2.8, "log": "bench.html webgpu {\"be\":\"webgpu\",\"tri\":199680,\"ms1080pMSAA4\":\"0.43\"}\n"}]}

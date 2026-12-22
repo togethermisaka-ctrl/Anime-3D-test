@@ -12,6 +12,8 @@ const G={base,                                                   // 现用参数
  inprocess:[...base,'--in-process-gpu'],                         // 猜测：显卡进程的启动与重启有竞争
  anglegl:swap('--use-angle=vulkan','--use-angle=gl-egl'),        // 猜测：ANGLE 与 Dawn 抢同一个 Vulkan 驱动
  nocomposite:[...base,'--disable-gpu-compositing']};             // 猜测：无窗口时合成器先丢了上下文
+// bench.html 自己会先问一次适配器，恰好掩盖"首次为空"；vrm.html 不会。vrm 组复现故障，vrmwarm 组先等适配器就绪再开页面
+G.vrm=G.vrmwarm=base;const pageName=group.startsWith('vrm')?'vrm.html':'bench.html';
 if(!G[group])throw Error('未知参数组 '+group);
 const types={'.js':'text/javascript','.mjs':'text/javascript','.html':'text/html'};
 const srv=http.createServer((q,s)=>fs.readFile(p.join(root,decodeURIComponent(q.url.split('?')[0])),(e,d)=>{s.writeHead(e?404:200,{'content-type':types[p.extname(q.url.split('?')[0])]||'application/octet-stream'});s.end(d)}));
@@ -23,11 +25,13 @@ async function once(want,port){
   b=await chromium.launch({...(process.env.GPU?{channel:'chromium'}:{}),args:[...G[group],'--enable-logging','--log-file='+log,'--vmodule=*gpu*=1,*dawn*=1'],timeout:15000});
   const g=await b.newPage();
   g.on('console',m=>r.console.length<8&&r.console.push(m.text().slice(0,300)));g.on('pageerror',e=>r.console.push('PAGEERROR '+e.message.slice(0,300)));
-  await g.goto(`http://127.0.0.1:${port}/bench.html${want==='webgl2'?'?gl':''}`);
+  if(group==='vrmwarm'){await g.goto(`http://127.0.0.1:${port}/warm.html`);
+   r.warm=await g.evaluate(async()=>{const t=performance.now();for(let n=1;n<=40;n++){if(await navigator.gpu.requestAdapter())return{tries:n,ms:Math.round(performance.now()-t)};await new Promise(f=>setTimeout(f,50))}return{tries:-1}})}
+  await g.goto(`http://127.0.0.1:${port}/${pageName}${want==='webgl2'?'?gl':''}`);
   await g.waitForFunction('window.R',null,{timeout:12000});r.page=await g.evaluate('window.R');
   // 退回发生后再问一次适配器：现在有 → 时序问题；仍没有 → 显卡进程已放弃 WebGPU
   r.again=await g.evaluate(async()=>{const a=await navigator.gpu?.requestAdapter();return a?(a.info.vendor+' '+a.info.architecture).trim():null});
-  r.status=r.page.err?'error':r.page.be===want?'ok':'fallback';
+  r.status=r.page.err?'error':r.page.be!==want?'fallback':r.page.colors!==undefined&&(r.page.colors<5||!r.page.jawDiffPx)?'blank':'ok';
  }catch(e){r.status='fail';r.err=String(e.message||e).slice(0,300)}
  if(b&&r.status!=='ok')try{const g=await b.newPage();await g.goto('chrome://gpu',{timeout:4000});await g.waitForTimeout(700);
   r.gpu=(await g.evaluate(()=>{const f=n=>(n.shadowRoot?[...n.shadowRoot.childNodes]:[...n.childNodes]).map(x=>x.nodeType===3?x.data:/STYLE|SCRIPT/.test(x.nodeName)?'':f(x)).join(' ');return f(document.body)})).replace(/\s+/g,' ').slice(0,4000)}catch(e){r.gpu='打不开: '+String(e.message).slice(0,100)}

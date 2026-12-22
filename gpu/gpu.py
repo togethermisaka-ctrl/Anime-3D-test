@@ -70,7 +70,7 @@ def main():
                 cell.write_text("import os,subprocess,runpy\nR=os.environ.get('JOBROOT','/content')\nsubprocess.run(f'mkdir -p {R}/job && tar xzf {R}/job.tgz -C {R}/job',shell=True,check=True)\nrunpy.run_path(R+'/job/runner.py')\n")
                 c, o = colab('upload', '-s', NAME, str(tgz), '/content/job.tgz', t=120)
                 if c: print('上传失败:', o[-300:]); stop(); continue
-                with open(H / 'last-run.log', 'w') as log:
+                with open(H / 'last-run.log', 'a' if turn else 'w') as log:       # 换机时不覆盖：上一台为什么断要能查
                     p = subprocess.Popen(['colab', 'exec', '-s', NAME, '--timeout', '0', '-f', str(cell)], stdout=log, stderr=subprocess.STDOUT)
                     quiet = time.time(); n = len(done())
                     # exec 断开时内核可能仍在跑，所以只看结果和机器状态，不以 exec 退出为准

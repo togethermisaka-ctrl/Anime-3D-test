@@ -1,0 +1,213 @@
+{
+ "group": "inprocess",
+ "args": [
+  "--no-sandbox",
+  "--ignore-gpu-blocklist",
+  "--enable-gpu",
+  "--enable-unsafe-webgpu",
+  "--enable-features=Vulkan",
+  "--use-angle=vulkan",
+  "--disable-vulkan-surface",
+  "--in-process-gpu"
+ ],
+ "sum": {
+  "webgpu:fail": 6,
+  "webgl2:ok": 5
+ },
+ "runs": [
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "status": "fail",
+   "err": "page.waitForFunction: Timeout 12000ms exceeded.",
+   "gpu": " Download Report to File Graphics Feature Status ======================= * Canvas: Hardware accelerated * Direct Rendering Display Compositor: Disabled * Compositing: Hardware accelerated * Multiple Raster Threads: Disabled * OpenGL: Enabled * Rasterization: Hardware accelerated * Raw Draw: Disabled * Skia Graphite: Disabled * TreesInViz: Disabled * Video Decode: Hardware accelerated * Video Encode: Software only. Hardware acceleration disabled * Vulkan: Disabled * WebGL: Hardware accelerated * WebGPU: Hardware accelerated * WebGPU interop: Disabled * WebNN: Disabled Version Information =================== Data exported : 2026-12-22T03:49:07.840Z Chrome version : Chrome/153.0.8010.12 Operating system : Linux 6.6.159+ Software rendering list URL : https://chromium.googlesource.com/chromium/src/+/971a7443b0c9b0a9b2860529b33331b76077ec62/gpu/config/software_rendering_list.json Driver bug list URL : https://chromium.googlesource.com/chromium/src/+/971a7443b0c9b0a9b2860529b33331b76077ec62/gpu/config/gpu_driver_bug_list.json ANGLE commit id : a6bc9eff8444 2D graphics backend : Skia/153 9d07e5bad9e3e21da2426946e589daa647218271 Command Line : /root/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --ignore-gpu-blocklist --enable-gpu --enable-unsafe-webgpu --enable-features=Vulkan --use-angle=vulkan --disable-vulkan-surface --in-process-gpu --enable-logging --log-file=/tmp/chrome-11112-1797911333460.log --vmodule=*gpu*=1,*dawn*=1 --user-data-dir=/tmp/playwright_chromiumdev_profile-nElQYQ --remote-debugging-pipe --no-startup-window --noerrdialogs --ozone-platform=headless --ozone-override-screen-size=800,600 --flag-switches-begin --flag-switches-end --enable-unsafe-swiftshader --gpu-preferences=YAAAAAAAAAAoAABMAAAAAAAAAAAAAGAASAAAAAAAAAACAAAAAgAAAEAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAQAAAAAgAAAAEAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== Driver Information ================== Initialization time : 0 In-process GPU : true Skia Backend : GaneshGL Passthrough Command Decoder : true Sandboxed : false GPU0 : VENDOR= 0x0000 [Google Inc. (NVIDIA)], DEVICE=0x0000 [ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA-580.82.7.0)], DRIVER_VENDOR=NVIDIA, DRIVER_VERSION=580.82.7.0 *ACTIVE* Optimus : false AMD switchable : false Pixel shader version : 3.00 Vertex shader version : 3.00 Max. MSAA samples : 8 Machine model name : Machine model version : GL impleme",
+   "log": [
+    "[11124:11148:1222/034854.159660:ERROR:gpu/ipc/service/gpu_init.cc:225] Vulkan not supported with in process gpu",
+    "[11124:11148:1222/034854.159746:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1660] drmGetDevices2() has not found any devices"
+   ],
+   "s": 29.6
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "page": {
+    "be": "webgl2",
+    "info": {
+     "vendor": "google",
+     "arch": "swiftshader",
+     "desc": "",
+     "fallback": true,
+     "f16": false,
+     "ts": true
+    },
+    "tri": 199680,
+    "ms1080pMSAA4": "1.11"
+   },
+   "again": "google swiftshader",
+   "status": "ok",
+   "s": 2.3
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "status": "fail",
+   "err": "page.waitForFunction: Timeout 12000ms exceeded.",
+   "gpu": " Download Report to File Graphics Feature Status ======================= * Canvas: Hardware accelerated * Direct Rendering Display Compositor: Disabled * Compositing: Hardware accelerated * Multiple Raster Threads: Disabled * OpenGL: Enabled * Rasterization: Hardware accelerated * Raw Draw: Disabled * Skia Graphite: Disabled * TreesInViz: Disabled * Video Decode: Hardware accelerated * Video Encode: Software only. Hardware acceleration disabled * Vulkan: Disabled * WebGL: Hardware accelerated * WebGPU: Hardware accelerated * WebGPU interop: Disabled * WebNN: Disabled Version Information =================== Data exported : 2026-12-22T03:49:39.618Z Chrome version : Chrome/153.0.8010.12 Operating system : Linux 6.6.159+ Software rendering list URL : https://chromium.googlesource.com/chromium/src/+/971a7443b0c9b0a9b2860529b33331b76077ec62/gpu/config/software_rendering_list.json Driver bug list URL : https://chromium.googlesource.com/chromium/src/+/971a7443b0c9b0a9b2860529b33331b76077ec62/gpu/config/gpu_driver_bug_list.json ANGLE commit id : a6bc9eff8444 2D graphics backend : Skia/153 9d07e5bad9e3e21da2426946e589daa647218271 Command Line : /root/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --ignore-gpu-blocklist --enable-gpu --enable-unsafe-webgpu --enable-features=Vulkan --use-angle=vulkan --disable-vulkan-surface --in-process-gpu --enable-logging --log-file=/tmp/chrome-11112-1797911365336.log --vmodule=*gpu*=1,*dawn*=1 --user-data-dir=/tmp/playwright_chromiumdev_profile-JP94VB --remote-debugging-pipe --no-startup-window --noerrdialogs --ozone-platform=headless --ozone-override-screen-size=800,600 --flag-switches-begin --flag-switches-end --enable-unsafe-swiftshader --gpu-preferences=YAAAAAAAAAAoAABMAAAAAAAAAAAAAGAASAAAAAAAAAACAAAAAgAAAEAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAQAAAAAgAAAAEAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== Driver Information ================== Initialization time : 0 In-process GPU : true Skia Backend : GaneshGL Passthrough Command Decoder : true Sandboxed : false GPU0 : VENDOR= 0x0000 [Google Inc. (NVIDIA)], DEVICE=0x0000 [ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA-580.82.7.0)], DRIVER_VENDOR=NVIDIA, DRIVER_VERSION=580.82.7.0 *ACTIVE* Optimus : false AMD switchable : false Pixel shader version : 3.00 Vertex shader version : 3.00 Max. MSAA samples : 8 Machine model name : Machine model version : GL impleme",
+   "log": [
+    "[11513:11537:1222/034926.284773:ERROR:gpu/ipc/service/gpu_init.cc:225] Vulkan not supported with in process gpu",
+    "[11513:11537:1222/034926.284860:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1660] drmGetDevices2() has not found any devices"
+   ],
+   "s": 27
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "page": {
+    "be": "webgl2",
+    "info": {
+     "vendor": "google",
+     "arch": "swiftshader",
+     "desc": "",
+     "fallback": true,
+     "f16": false,
+     "ts": true
+    },
+    "tri": 199680,
+    "ms1080pMSAA4": "1.38"
+   },
+   "again": "google swiftshader",
+   "status": "ok",
+   "s": 2.8
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "status": "fail",
+   "err": "page.waitForFunction: Timeout 12000ms exceeded.",
+   "gpu": " Download Report to File Graphics Feature Status ======================= * Canvas: Hardware accelerated * Direct Rendering Display Compositor: Disabled * Compositing: Hardware accelerated * Multiple Raster Threads: Disabled * OpenGL: Enabled * Rasterization: Hardware accelerated * Raw Draw: Disabled * Skia Graphite: Disabled * TreesInViz: Disabled * Video Decode: Hardware accelerated * Video Encode: Software only. Hardware acceleration disabled * Vulkan: Disabled * WebGL: Hardware accelerated * WebGPU: Hardware accelerated * WebGPU interop: Disabled * WebNN: Disabled Version Information =================== Data exported : 2026-12-22T03:50:09.582Z Chrome version : Chrome/153.0.8010.12 Operating system : Linux 6.6.159+ Software rendering list URL : https://chromium.googlesource.com/chromium/src/+/971a7443b0c9b0a9b2860529b33331b76077ec62/gpu/config/software_rendering_list.json Driver bug list URL : https://chromium.googlesource.com/chromium/src/+/971a7443b0c9b0a9b2860529b33331b76077ec62/gpu/config/gpu_driver_bug_list.json ANGLE commit id : a6bc9eff8444 2D graphics backend : Skia/153 9d07e5bad9e3e21da2426946e589daa647218271 Command Line : /root/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --ignore-gpu-blocklist --enable-gpu --enable-unsafe-webgpu --enable-features=Vulkan --use-angle=vulkan --disable-vulkan-surface --in-process-gpu --enable-logging --log-file=/tmp/chrome-11112-1797911395173.log --vmodule=*gpu*=1,*dawn*=1 --user-data-dir=/tmp/playwright_chromiumdev_profile-vkFyZq --remote-debugging-pipe --no-startup-window --noerrdialogs --ozone-platform=headless --ozone-override-screen-size=800,600 --flag-switches-begin --flag-switches-end --enable-unsafe-swiftshader --gpu-preferences=YAAAAAAAAAAoAABMAAAAAAAAAAAAAGAASAAAAAAAAAACAAAAAgAAAEAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAQAAAAAgAAAAEAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== Driver Information ================== Initialization time : 0 In-process GPU : true Skia Backend : GaneshGL Passthrough Command Decoder : true Sandboxed : false GPU0 : VENDOR= 0x0000 [Google Inc. (NVIDIA)], DEVICE=0x0000 [ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA-580.82.7.0)], DRIVER_VENDOR=NVIDIA, DRIVER_VERSION=580.82.7.0 *ACTIVE* Optimus : false AMD switchable : false Pixel shader version : 3.00 Vertex shader version : 3.00 Max. MSAA samples : 8 Machine model name : Machine model version : GL impleme",
+   "log": [
+    "[11890:11914:1222/034956.655767:ERROR:gpu/ipc/service/gpu_init.cc:225] Vulkan not supported with in process gpu",
+    "[11890:11914:1222/034956.656076:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1660] drmGetDevices2() has not found any devices"
+   ],
+   "s": 26.6
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "page": {
+    "be": "webgl2",
+    "info": {
+     "vendor": "google",
+     "arch": "swiftshader",
+     "desc": "",
+     "fallback": true,
+     "f16": false,
+     "ts": true
+    },
+    "tri": 199680,
+    "ms1080pMSAA4": "0.83"
+   },
+   "again": "google swiftshader",
+   "status": "ok",
+   "s": 1.6
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "status": "fail",
+   "err": "page.waitForFunction: Timeout 12000ms exceeded.",
+   "gpu": " Download Report to File Graphics Feature Status ======================= * Canvas: Hardware accelerated * Direct Rendering Display Compositor: Disabled * Compositing: Hardware accelerated * Multiple Raster Threads: Disabled * OpenGL: Enabled * Rasterization: Hardware accelerated * Raw Draw: Disabled * Skia Graphite: Disabled * TreesInViz: Disabled * Video Decode: Hardware accelerated * Video Encode: Software only. Hardware acceleration disabled * Vulkan: Disabled * WebGL: Hardware accelerated * WebGPU: Hardware accelerated * WebGPU interop: Disabled * WebNN: Disabled Version Information =================== Data exported : 2026-12-22T03:50:36.808Z Chrome version : Chrome/153.0.8010.12 Operating system : Linux 6.6.159+ Software rendering list URL : https://chromium.googlesource.com/chromium/src/+/971a7443b0c9b0a9b2860529b33331b76077ec62/gpu/config/software_rendering_list.json Driver bug list URL : https://chromium.googlesource.com/chromium/src/+/971a7443b0c9b0a9b2860529b33331b76077ec62/gpu/config/gpu_driver_bug_list.json ANGLE commit id : a6bc9eff8444 2D graphics backend : Skia/153 9d07e5bad9e3e21da2426946e589daa647218271 Command Line : /root/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --ignore-gpu-blocklist --enable-gpu --enable-unsafe-webgpu --enable-features=Vulkan --use-angle=vulkan --disable-vulkan-surface --in-process-gpu --enable-logging --log-file=/tmp/chrome-11112-1797911423392.log --vmodule=*gpu*=1,*dawn*=1 --user-data-dir=/tmp/playwright_chromiumdev_profile-YLkco6 --remote-debugging-pipe --no-startup-window --noerrdialogs --ozone-platform=headless --ozone-override-screen-size=800,600 --flag-switches-begin --flag-switches-end --enable-unsafe-swiftshader --gpu-preferences=YAAAAAAAAAAoAABMAAAAAAAAAAAAAGAASAAAAAAAAAACAAAAAgAAAEAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAQAAAAAgAAAAEAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== Driver Information ================== Initialization time : 1 In-process GPU : true Skia Backend : GaneshGL Passthrough Command Decoder : true Sandboxed : false GPU0 : VENDOR= 0x0000 [Google Inc. (NVIDIA)], DEVICE=0x0000 [ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA-580.82.7.0)], DRIVER_VENDOR=NVIDIA, DRIVER_VERSION=580.82.7.0 *ACTIVE* Optimus : false AMD switchable : false Pixel shader version : 3.00 Vertex shader version : 3.00 Max. MSAA samples : 8 Machine model name : Machine model version : GL impleme",
+   "log": [
+    "[12259:12284:1222/035024.188575:ERROR:gpu/ipc/service/gpu_init.cc:225] Vulkan not supported with in process gpu",
+    "[12259:12284:1222/035024.190614:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1660] drmGetDevices2() has not found any devices"
+   ],
+   "s": 32
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "page": {
+    "be": "webgl2",
+    "info": {
+     "vendor": "google",
+     "arch": "swiftshader",
+     "desc": "",
+     "fallback": true,
+     "f16": false,
+     "ts": true
+    },
+    "tri": 199680,
+    "ms1080pMSAA4": "0.83"
+   },
+   "again": "google swiftshader",
+   "status": "ok",
+   "s": 1.6
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "status": "fail",
+   "err": "page.waitForFunction: Timeout 12000ms exceeded.",
+   "gpu": " Download Report to File Graphics Feature Status ======================= * Canvas: Hardware accelerated * Direct Rendering Display Compositor: Disabled * Compositing: Hardware accelerated * Multiple Raster Threads: Disabled * OpenGL: Enabled * Rasterization: Hardware accelerated * Raw Draw: Disabled * Skia Graphite: Disabled * TreesInViz: Disabled * Video Decode: Hardware accelerated * Video Encode: Software only. Hardware acceleration disabled * Vulkan: Disabled * WebGL: Hardware accelerated * WebGPU: Hardware accelerated * WebGPU interop: Disabled * WebNN: Disabled Version Information =================== Data exported : 2026-12-22T03:51:11.001Z Chrome version : Chrome/153.0.8010.12 Operating system : Linux 6.6.159+ Software rendering list URL : https://chromium.googlesource.com/chromium/src/+/971a7443b0c9b0a9b2860529b33331b76077ec62/gpu/config/software_rendering_list.json Driver bug list URL : https://chromium.googlesource.com/chromium/src/+/971a7443b0c9b0a9b2860529b33331b76077ec62/gpu/config/gpu_driver_bug_list.json ANGLE commit id : a6bc9eff8444 2D graphics backend : Skia/153 9d07e5bad9e3e21da2426946e589daa647218271 Command Line : /root/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --ignore-gpu-blocklist --enable-gpu --enable-unsafe-webgpu --enable-features=Vulkan --use-angle=vulkan --disable-vulkan-surface --in-process-gpu --enable-logging --log-file=/tmp/chrome-11112-1797911456987.log --vmodule=*gpu*=1,*dawn*=1 --user-data-dir=/tmp/playwright_chromiumdev_profile-xIPhyo --remote-debugging-pipe --no-startup-window --noerrdialogs --ozone-platform=headless --ozone-override-screen-size=800,600 --flag-switches-begin --flag-switches-end --enable-unsafe-swiftshader --gpu-preferences=YAAAAAAAAAAoAABMAAAAAAAAAAAAAGAASAAAAAAAAAACAAAAAgAAAEAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAQAAAAAgAAAAEAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== Driver Information ================== Initialization time : 0 In-process GPU : true Skia Backend : GaneshGL Passthrough Command Decoder : true Sandboxed : false GPU0 : VENDOR= 0x0000 [Google Inc. (NVIDIA)], DEVICE=0x0000 [ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA-580.82.7.0)], DRIVER_VENDOR=NVIDIA, DRIVER_VERSION=580.82.7.0 *ACTIVE* Optimus : false AMD switchable : false Pixel shader version : 3.00 Vertex shader version : 3.00 Max. MSAA samples : 8 Machine model name : Machine model version : GL impleme",
+   "log": [
+    "[12659:12684:1222/035057.889840:ERROR:gpu/ipc/service/gpu_init.cc:225] Vulkan not supported with in process gpu",
+    "[12659:12684:1222/035057.889933:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1660] drmGetDevices2() has not found any devices"
+   ],
+   "s": 26.4
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "page": {
+    "be": "webgl2",
+    "info": {
+     "vendor": "google",
+     "arch": "swiftshader",
+     "desc": "",
+     "fallback": true,
+     "f16": false,
+     "ts": true
+    },
+    "tri": 199680,
+    "ms1080pMSAA4": "0.83"
+   },
+   "again": "google swiftshader",
+   "status": "ok",
+   "s": 2.1
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "status": "fail",
+   "err": "page.waitForFunction: Timeout 12000ms exceeded.",
+   "gpu": " Download Report to File Graphics Feature Status ======================= * Canvas: Hardware accelerated * Direct Rendering Display Compositor: Disabled * Compositing: Hardware accelerated * Multiple Raster Threads: Disabled * OpenGL: Enabled * Rasterization: Hardware accelerated * Raw Draw: Disabled * Skia Graphite: Disabled * TreesInViz: Disabled * Video Decode: Hardware accelerated * Video Encode: Software only. Hardware acceleration disabled * Vulkan: Disabled * WebGL: Hardware accelerated * WebGPU: Hardware accelerated * WebGPU interop: Disabled * WebNN: Disabled Version Information =================== Data exported : 2026-12-22T03:51:39.849Z Chrome version : Chrome/153.0.8010.12 Operating system : Linux 6.6.159+ Software rendering list URL : https://chromium.googlesource.com/chromium/src/+/971a7443b0c9b0a9b2860529b33331b76077ec62/gpu/config/software_rendering_list.json Driver bug list URL : https://chromium.googlesource.com/chromium/src/+/971a7443b0c9b0a9b2860529b33331b76077ec62/gpu/config/gpu_driver_bug_list.json ANGLE commit id : a6bc9eff8444 2D graphics backend : Skia/153 9d07e5bad9e3e21da2426946e589daa647218271 Command Line : /root/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --ignore-gpu-blocklist --enable-gpu --enable-unsafe-webgpu --enable-features=Vulkan --use-angle=vulkan --disable-vulkan-surface --in-process-gpu --enable-logging --log-file=/tmp/chrome-11112-1797911485527.log --vmodule=*gpu*=1,*dawn*=1 --user-data-dir=/tmp/playwright_chromiumdev_profile-3Gmxib --remote-debugging-pipe --no-startup-window --noerrdialogs --ozone-platform=headless --ozone-override-screen-size=800,600 --flag-switches-begin --flag-switches-end --enable-unsafe-swiftshader --gpu-preferences=YAAAAAAAAAAoAABMAAAAAAAAAAAAAGAASAAAAAAAAAACAAAAAgAAAEAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAQAAAAAgAAAAEAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== Driver Information ================== Initialization time : 3 In-process GPU : true Skia Backend : GaneshGL Passthrough Command Decoder : true Sandboxed : false GPU0 : VENDOR= 0x0000 [Google Inc. (NVIDIA)], DEVICE=0x0000 [ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA-580.82.7.0)], DRIVER_VENDOR=NVIDIA, DRIVER_VERSION=580.82.7.0 *ACTIVE* Optimus : false AMD switchable : false Pixel shader version : 3.00 Vertex shader version : 3.00 Max. MSAA samples : 8 Machine model name : Machine model version : GL impleme",
+   "log": [
+    "[13030:13055:1222/035126.363262:ERROR:gpu/ipc/service/gpu_init.cc:225] Vulkan not supported with in process gpu",
+    "[13030:13055:1222/035126.363350:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1660] drmGetDevices2() has not found any devices"
+   ],
+   "s": 27.3
+  }
+ ]
+}
