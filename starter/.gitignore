@@ -1,0 +1,8 @@
+.venv/
+node_modules/
+out/
+face_landmarker.task
+gpu/.job.tgz
+gpu/.results.tgz
+gpu/.cell.py
+gpu/last-run.log

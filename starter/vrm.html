@@ -1,0 +1,15 @@
+<!doctype html><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.webgpu.js","three/webgpu":"/node_modules/three/build/three.webgpu.js","three/tsl":"/node_modules/three/build/three.tsl.js","three/addons/":"/node_modules/three/examples/jsm/","@pixiv/three-vrm":"/node_modules/@pixiv/three-vrm/lib/three-vrm.module.js","@pixiv/three-vrm/nodes":"/node_modules/@pixiv/three-vrm/lib/nodes/index.module.js"}}</script>
+<script type="module">
+try{
+const T=await import('three/webgpu');const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+const {VRMLoaderPlugin,MToonMaterialLoaderPlugin}=await import('@pixiv/three-vrm');const {MToonNodeMaterial}=await import('@pixiv/three-vrm/nodes');
+const r=new T.WebGPURenderer({antialias:false,forceWebGL:location.search.includes('gl')});r.setSize(400,400);document.body.append(r.domElement);await r.init();
+const L=new GLTFLoader();L.register(p=>new VRMLoaderPlugin(p,{mtoonMaterialPlugin:new MToonMaterialLoaderPlugin(p,{materialType:MToonNodeMaterial})}));
+const g=await L.loadAsync('/out/p.vrm');const vrm=g.userData.vrm;const s=new T.Scene();s.background=new T.Color(0x8899cc);s.add(vrm.scene);const d=new T.DirectionalLight(0xffffff,3);d.position.set(1,1,1);s.add(d);
+const c=new T.PerspectiveCamera(30,1,.01,20);c.position.set(0,1.5,.9);c.lookAt(0,1.5,0);
+const rt=new T.RenderTarget(400,400);const shot=async()=>{vrm.update(1/60);r.setRenderTarget(rt);r.render(s,c);const p=await r.readRenderTargetPixelsAsync(rt,0,0,400,400);r.setRenderTarget(null);return p};
+const h=a=>{const m=new Set;for(let i=0;i<a.length;i+=4)m.add(a[i]<<16|a[i+1]<<8|a[i+2]);return m.size};
+const a=await shot();vrm.expressionManager.setValue('jawOpen',1);const b=await shot();let diff=0;for(let i=0;i<a.length;i+=4)if(Math.abs(a[i]-b[i])>8||Math.abs(a[i+2]-b[i+2])>8)diff++;
+window.P=Array.from(b);window.R={be:r.backend.isWebGPUBackend?'webgpu':'webgl2',colors:h(b),jawDiffPx:diff,mat:vrm.materials?.map(m=>m.constructor.name),expr:vrm.expressionManager.customExpressionMap&&Object.keys(vrm.expressionManager.customExpressionMap)};
+}catch(e){window.R={err:String(e.stack||e).slice(0,600)}}
+</script>

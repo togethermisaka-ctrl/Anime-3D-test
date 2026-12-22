@@ -1,0 +1,8 @@
+<!doctype html><video id=v autoplay playsinline muted></video><script type="module">
+try{const {FaceLandmarker,FilesetResolver}=await import('/node_modules/@mediapipe/tasks-vision/vision_bundle.mjs');
+const fs=await FilesetResolver.forVisionTasks('/node_modules/@mediapipe/tasks-vision/wasm');
+const f=await FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'/face_landmarker.task',delegate:'CPU'},runningMode:'VIDEO',outputFaceBlendshapes:true,outputFacialTransformationMatrixes:true});
+v.srcObject=await navigator.mediaDevices.getUserMedia({video:true});await v.play();await new Promise(r=>setTimeout(r,500));
+let o,t=performance.now(),n=20;for(let i=0;i<n;i++){o=f.detectForVideo(v,performance.now())}
+const b=o.faceBlendshapes[0]?.categories||[];window.R={vid:v.videoWidth,faces:o.faceLandmarks.length,pts:o.faceLandmarks[0]?.length,ch:b.length,ms:((performance.now()-t)/n).toFixed(1),tongue:b.some(x=>x.categoryName=='tongueOut'),top:b.sort((x,y)=>y.score-x.score).slice(0,4).map(x=>x.categoryName+':'+x.score.toFixed(2))}}catch(e){window.R={err:String(e.stack||e).slice(0,500)}}
+</script>

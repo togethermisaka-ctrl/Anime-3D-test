@@ -1,0 +1,15 @@
+<!doctype html><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.webgpu.js","three/webgpu":"/node_modules/three/build/three.webgpu.js","three/tsl":"/node_modules/three/build/three.tsl.js"}}</script>
+<script type="module">
+try{
+const T=await import('three/webgpu');const {Fn,normalView,vec3,smoothstep,positionLocal,normalLocal}=await import('three/tsl');
+const ad=await navigator.gpu?.requestAdapter({powerPreference:'high-performance'});const i=ad?.info;const info=i&&{vendor:i.vendor,arch:i.architecture,desc:i.description,fallback:i.isFallbackAdapter,f16:ad.features.has('shader-f16'),ts:ad.features.has('timestamp-query')};
+const r=new T.WebGPURenderer({forceWebGL:location.search.includes('gl')});await r.init();
+const s=new T.Scene(),c=new T.PerspectiveCamera(30,16/9,.1,50);c.position.z=6;
+const g=new T.SphereGeometry(1,256,196);const m=new T.MeshBasicNodeMaterial();m.colorNode=Fn(()=>vec3(.35,.45,.8).mix(vec3(1,.9,.85),smoothstep(-.02,.02,normalView.dot(vec3(.5,.6,.6).normalize()))))();
+const o=new T.MeshBasicNodeMaterial({side:T.BackSide});o.colorNode=vec3(.1,.12,.3);o.positionNode=positionLocal.add(normalLocal.mul(.02));s.add(new T.Mesh(g,m),new T.Mesh(g,o));
+const rt=new T.RenderTarget(1920,1080,{samples:4});r.setRenderTarget(rt);
+const sync=()=>r.readRenderTargetPixelsAsync(rt,0,0,1,1);
+r.render(s,c);await sync();const n=60;const t=performance.now();for(let k=0;k<n;k++)r.render(s,c);await sync();
+window.R={be:r.backend.isWebGPUBackend?'webgpu':'webgl2',info,tri:g.index.count/3*2,ms1080pMSAA4:((performance.now()-t)/n).toFixed(2)};
+}catch(e){window.R={err:String(e.stack||e).slice(0,500)}}
+</script>

@@ -1,0 +1,7 @@
+{"max_minutes": 15, "prep": "bash gpu/prep-blender.sh",
+ "files": ["gpu/prep-blender.sh", "gpu/blender_probe.py"],
+ "units": [
+  {"id": "cycles-optix", "cmd": ".venv/bin/python gpu/blender_probe.py OPTIX $RESULTS/optix.png", "seconds": 180, "tries": 1},
+  {"id": "cycles-cuda", "cmd": ".venv/bin/python gpu/blender_probe.py CUDA $RESULTS/cuda.png", "seconds": 180, "tries": 1},
+  {"id": "cycles-cpu", "cmd": ".venv/bin/python gpu/blender_probe.py CPU $RESULTS/cpu.png", "seconds": 240, "tries": 1},
+  {"id": "eevee", "cmd": ".venv/bin/python gpu/blender_probe.py EEVEE $RESULTS/eevee.png", "seconds": 120, "tries": 1}]}
