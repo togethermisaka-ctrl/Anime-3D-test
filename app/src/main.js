@@ -5,12 +5,14 @@ import { CharacterPipeline, DEBUG_VIEWS, EFFECTS, createCharacterUniforms, creat
 import { loadCharacter } from './character.js';
 
 const q = new URLSearchParams(location.search), test = q.has('test'), $ = id => document.getElementById(id);
+/** 换后端要重开页面；保留网址上别的参数，托管环境可能靠它们。 */
+const reopen = (backend, lost = false) => { const n = new URLSearchParams(location.search); n.delete('lost'); n.delete('backend'); if (backend === 'webgl2') n.set('backend', 'webgl2'); if (lost) n.set('lost', '1'); location.search = n.toString(); };
 const say = t => { $('msg').textContent = t; };
 try {
   const canvas = $('c'), { renderer, backend, adapterTries } = await createRenderer({ canvas, forceWebGL: q.get('backend') === 'webgl2', onLost: info => {
     if (info.reason === 'destroyed' || test) return;
     if (q.get('backend') === 'webgl2') { say('显卡连接断开了，请刷新页面。'); return; }
-    location.search = '?backend=webgl2&lost=1';                       // WebGPU 设备丢了：换 WebGL 2 重开，不留白屏
+    reopen('webgl2', true);                       // WebGPU 设备丢了：换 WebGL 2 重开，不留白屏
   } });
   const scene = new Scene(), camera = new PerspectiveCamera(24, 1, .05, 20), u = createCharacterUniforms(), pipe = new CharacterPipeline(renderer, u);
   const char = await loadCharacter(u, pipe); scene.add(char.root);
@@ -58,7 +60,7 @@ try {
     gui.add(state, 'debug', Object.fromEntries(['成片', '着色法线', '明暗坐标', 'SDF 阈值', '头发高光', '边缘光', '深度', '底色'].map((n, i) => [n, DEBUG_VIEWS[i]]))).name('调试视图').onChange(v => { u.debug.value = DEBUG_VIEWS.indexOf(v); });
     gui.add(state, 'time', { 日: 'day', 夜: 'night' }).name('Ramp').onChange(char.setTime);
     gui.add(state, 'spin').name('光自动绕圈'); gui.add(state, 'turn').name('头自动转'); gui.add(light, 'pitch', -30, 80, 1).name('光的高度').onChange(v => setLight(light.yaw, v));
-    gui.add(state, 'backend', { WebGPU: 'webgpu', 'WebGL 2': 'webgl2' }).name('后端').onChange(v => { location.search = v === 'webgl2' ? '?backend=webgl2' : ''; });
+    gui.add(state, 'backend', { WebGPU: 'webgpu', 'WebGL 2': 'webgl2' }).name('后端').onChange(v => reopen(v));
     const p = gui.addFolder('参数').close(); p.add(u.outlineWidth, 'value', 0, .003, .0001).name('描边宽度'); p.add(u.bandStrength, 'value', 0, 1.5, .01).name('高光强度'); p.add(u.bandCenter, 'value', .2, .95, .01).name('高光高度'); p.add(u.rimStrength, 'value', 0, 1.5, .01).name('边缘光强度'); p.add(u.eyeDepth, 'value', 0, .4, .01).name('虹膜深度'); p.add(u.rampOffset, 'value', -.3, .3, .01).name('明暗偏移');
     const dial = $('dial'), aim = e => { const b = dial.getBoundingClientRect(); setLight(MathUtils.radToDeg(Math.atan2(e.clientX - b.x - b.width / 2, e.clientY - b.y - b.height / 2))); };
     dial.addEventListener('pointerdown', e => { dial.setPointerCapture(e.pointerId); aim(e); }); dial.addEventListener('pointermove', e => { if (dial.hasPointerCapture(e.pointerId)) aim(e); });
