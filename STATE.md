@@ -2,16 +2,17 @@
 
 接手前先读 `docs/plan.md`，尤其是 §3（本地 + Colab、防断联）和 §11（执行规则）。
 
-- **当前里程碑**：M0 地基，未完成（本地部分已完成，Colab 批次进行中）
-- **最后通过的检查**：`starter/setup.sh` 与 `tests/test_gpu.py` 在新容器一次通过。真机 T4 上 Cycles 的 OptiX、CUDA 都能识别显卡并出图
-- **注意**：首版探针的约 22 秒含默认开启的 CPU 降噪，**不能当作显卡速度**。`gpu/blender_probe.py` 已改成渲染与降噪分开计时，尚未在 Colab 上跑
-- **正在做**：同一容器内依次跑 Blender 探针（旧版）→ 续跑测试 → WebGPU 诊断
-- **下一步**（都在仓库根目录运行；换了容器要先请用户重新授权，见 plan §3.4）
-  1. `colab sessions` 查遗留机器；显示为 `[?]` 的先问用户再关
-  2. `python3 gpu/gpu.py`，途中故意 `colab stop -s langcore-gpu` 一次，验证能续跑
-  3. `python3 gpu/gpu.py gpu/units-webgpu-diag.json`，查 WebGPU 退回和 WebGL 2 回读失败的原因
-  4. `python3 gpu/gpu.py gpu/units-blender.json`，用新探针重测 T4 对 CPU 的提速
-  5. 试远端 `google.colab.runtime.unassign()` 能否自动释放机器
+- **当前里程碑**：M0 地基已完成；下一个是 M1 渲染器演示（plan §8）
+- **最后通过的检查**
+  - 本地与 CI：`starter/setup.sh`、`tests/test_gpu.py`（10 个场景）
+  - 真机 T4：`gpu/units.json` 4/4 一次通过，两后端 0 像素差异；`gpu/units-blender.json` 4/4；途中关机能续跑；本地驱动被杀后机器自己释放
+- **M0 结论**：T4 OptiX 单张 1.2 秒（Colab CPU 43 秒），必须关掉降噪或用 GPU 降噪；WebGPU 不稳定已用 `--disable-gpu-compositing` 解决，见 `docs/webgpu-colab.md`
+- **正在做**：无。Colab 已退出登录，没有机器在运行
+- **下一步**（都在仓库根目录运行）
+  1. 新容器先跑 `starter/setup.sh` 和 `python3 tests/test_gpu.py`（可同时跑）
+  2. 取 Blender Human Base Meshes v1.4.1，核对随附许可证并记入 `docs/licenses.md`，用脚本导出 `GEO-head_stylized`
+  3. 在 `/renderer` 按 plan §6.3 的顺序实现效果 1–5、8、10；初始化时要自己重试 `requestAdapter()`
+  4. 攒够一批再请用户授权 Colab（plan §3.4），开机前先 `colab sessions`
 
 ## 等用户决定
 - 语核酱模型与贴图的许可证（代码已定：Apache-2.0，Blender 脚本 GPL-3.0-or-later）
