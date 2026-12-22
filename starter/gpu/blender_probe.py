@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """量 Cycles 在 CPU / CUDA / OPTIX 上的耗时，并确认显卡真的被启用。用法: python blender_probe.py <CPU|CUDA|OPTIX|EEVEE> <输出png>"""
 import bpy, sys, time, os
 want, out = sys.argv[-2], os.path.abspath(sys.argv[-1])

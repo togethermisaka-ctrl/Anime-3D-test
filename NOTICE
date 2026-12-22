@@ -1,0 +1,16 @@
+Anime-3D-test
+Copyright 2026 The Anime-3D-test contributors
+
+除下列例外，本仓库的代码与文档以 Apache-2.0 授权（见 LICENSE）。
+Unless listed below, code and documentation are licensed under Apache-2.0 (see LICENSE).
+
+1. Blender 脚本 / Blender scripts: GPL-3.0-or-later（见 modeling/LICENSE）
+   - modeling/
+   - 文件头标有 SPDX-License-Identifier: GPL-3.0-or-later 的文件
+     Files marked with that SPDX identifier
+
+2. 语核酱（LangCore）角色形象、模型、贴图与设定图：不在上述许可范围内，
+   许可证另行公布；公布之前保留所有权利。
+   The LangCore character design, models, textures and reference art are NOT
+   covered by the licenses above. All rights reserved until separate terms
+   are published.

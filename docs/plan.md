@@ -34,7 +34,7 @@
 | 事项 | 没给之前的默认做法 |
 |---|---|
 | GitHub 仓库 | **第一优先**。没有远端仓库，容器一销毁成果就没了。先请用户建好 |
-| 模型与贴图的许可证 | 仓库标"待定，暂不授权再分发"，发布前必须定。代码默认 Apache-2.0 |
+| 模型与贴图的许可证 | 保留所有权利，发布前必须定。代码已定为 Apache-2.0，见 `NOTICE` |
 | Colab 登录 | 本地任务照常推进，GPU 任务排队（见 §3） |
 | 更清晰的头部设定图（正、侧、背、四分之三、张嘴） | 用现有素材，按 §4.1 的可信度处理 |
 
@@ -110,7 +110,7 @@ STATE.md       当前进度，见 §3.5
 | bpy | 5.3.1（需 Python 3.13） | GPL |
 | bpy-vrm-format | 4.10.6 | MIT 或 GPL-3.0-or-later |
 
-`/modeling` 里 `import bpy` 的脚本与 GPL 的 bpy 绑定，建议该目录单独标 GPL-3.0-or-later，其余 Apache-2.0；导出的模型不因此受 GPL 约束。发布前请核对一遍。
+`/modeling` 里 `import bpy` 的脚本与 GPL 的 bpy 绑定，该目录单独采用 GPL-3.0-or-later，其余 Apache-2.0；目录外凡是 `import bpy` 的脚本，文件头加 `SPDX-License-Identifier: GPL-3.0-or-later`；导出的模型不因此受 GPL 约束。发布前请核对一遍。
 
 ### 已跑通的起点：`starter/`
 

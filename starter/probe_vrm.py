@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 import bpy,math,time,os,sys
 from pathlib import Path
 O=str(Path(__file__).resolve().parent/'out')+'/'; os.makedirs(O,exist_ok=True)
