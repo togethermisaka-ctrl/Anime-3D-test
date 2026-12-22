@@ -1,0 +1,9 @@
+{
+  "$comment": "渲染器验收阈值，对应 docs/plan.md §6.3 的验收列。修改必须单独提交并写理由。",
+  "backendDiff": {"$comment": "两后端逐像素比较，差值 > 8 才算不同。边缘像素的抗锯齿采样点位置不同，单独计", "allMax": 0.02, "awayFromEdgesMax": 0.0005},
+  "sdfSweep": {"$comment": "光绕头一圈，每 5° 一帧，看脸部区域", "stepDeg": 5, "stepChangeMax": 0.16, "extraFlipsMax": 0.002},
+  "skinPaletteMaxDiff": 4,
+  "outlinePx": {"distances": [0.9, 1.6, 3], "min": 0.4, "max": 3.2},
+  "bandStepChangeMax": 0.25,
+  "effectMinChanged": 0.0005
+}

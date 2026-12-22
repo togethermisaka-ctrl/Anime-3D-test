@@ -1,0 +1,8 @@
+{
+  "name": "demo-app",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": { "dev": "node serve.mjs", "build": "node build.mjs" },
+  "dependencies": { "three": "0.188.0" }
+}
