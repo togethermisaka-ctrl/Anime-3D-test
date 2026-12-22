@@ -1,0 +1,1 @@
+{"key": "d70d597344099bcd054896e989e73bd7572d8f826fa08e180606aaaf422c48e5", "id": "diag-vrmwarm-a", "ok": true, "flaky": false, "tries": [{"code": 0, "s": 69.1, "log": "DIAG vrmwarm {\"webgpu:ok\":15,\"webgl2:ok\":15} 平均每次 2.3s\n"}]}

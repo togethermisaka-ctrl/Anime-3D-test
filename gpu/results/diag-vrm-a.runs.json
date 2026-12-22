@@ -1,0 +1,705 @@
+{
+ "group": "vrm",
+ "args": [
+  "--no-sandbox",
+  "--ignore-gpu-blocklist",
+  "--enable-gpu",
+  "--enable-unsafe-webgpu",
+  "--enable-features=Vulkan",
+  "--use-angle=vulkan",
+  "--disable-vulkan-surface"
+ ],
+ "sum": {
+  "webgpu:ok": 13,
+  "webgl2:error": 2,
+  "webgl2:ok": 12,
+  "webgpu:fallback": 2,
+  "webgl2:fail": 1
+ },
+ "runs": [
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.2
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost",
+    "THREE.THREE.WebGPURenderer: WebGL Device Lost:\n\nMessage: Unknown reason",
+    "[.WebGL-0x274001a3800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+   ],
+   "page": {
+    "err": "Error: THREE.WebGLTextureUtils: Unsupported WebGL type: undefined\n    at WebGLTextureUtils._getTypedArrayType (http://127.0.0.1:37787/node_modules/three/build/three.webgpu.js:36744:9)\n    at WebGLTextureUtils.copyTextureToBuffer (http://127.0.0.1:37787/node_modules/three/build/three.webgpu.js:36685:31)\n    at WebGLBackend.copyTextureToBuffer (http://127.0.0.1:37787/node_modules/three/build/three.webgpu.js:38877:28)\n    at WebGPURenderer.readRenderTargetPixelsAsync (http://127.0.0.1:37787/node_modules/three/build/three.webgpu.js:27799:23)\n    at shot (http://127.0.0.1:37787/vrm.html?gl:10:128)\n"
+   },
+   "again": "nvidia turing",
+   "status": "error",
+   "gpu": " Download Report to File Graphics Feature Status ======================= * Canvas: Hardware accelerated * Direct Rendering Display Compositor: Disabled * Compositing: Software only. Hardware acceleration disabled * Multiple Raster Threads: Disabled * OpenGL: Enabled * Rasterization: Hardware accelerated * Raw Draw: Disabled * Skia Graphite: Disabled * TreesInViz: Disabled * Video Decode: Hardware accelerated * Video Encode: Software only. Hardware acceleration disabled * Vulkan: Enabled * WebGL: Hardware accelerated but at reduced performance * WebGPU: Hardware accelerated but at reduced performance * WebGPU interop: Disabled * WebNN: Disabled Version Information =================== Data exported : 2026-12-22T04:05:29.053Z Chrome version : Chrome/153.0.8010.12 Operating system : Linux 6.6.159+ Software rendering list URL : https://chromium.googlesource.com/chromium/src/+/971a7443b0c9b0a9b2860529b33331b76077ec62/gpu/config/software_rendering_list.json Driver bug list URL : https://chromium.googlesource.com/chromium/src/+/971a7443b0c9b0a9b2860529b33331b76077ec62/gpu/config/gpu_driver_bug_list.json ANGLE commit id : a6bc9eff8444 2D graphics backend : Skia/153 9d07e5bad9e3e21da2426946e589daa647218271 Command Line : /root/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --ignore-gpu-blocklist --enable-gpu --enable-unsafe-webgpu --enable-features=Vulkan --use-angle=vulkan --disable-vulkan-surface --enable-logging --log-file=/tmp/chrome-4730-1797912326559.log --vmodule=*gpu*=1,*dawn*=1 --user-data-dir=/tmp/playwright_chromiumdev_profile-qasi0k --remote-debugging-pipe --no-startup-window --noerrdialogs --ozone-platform=headless --ozone-override-screen-size=800,600 --flag-switches-begin --flag-switches-end --enable-unsafe-swiftshader Driver Information ================== Initialization time : 1102 In-process GPU : false Skia Backend : GaneshVulkan Passthrough Command Decoder : true Sandboxed : false GPU0 : VENDOR= 0x0000 [Google Inc. (NVIDIA)], DEVICE=0x0000 [ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA-580.82.7.0)], DRIVER_VENDOR=NVIDIA, DRIVER_VERSION=580.82.7.0 *ACTIVE* Optimus : false AMD switchable : false Pixel shader version : 3.00 Vertex shader version : 3.00 Max. MSAA samples : 8 Machine model name : Machine model version : GL implementation parts : (gl=egl-angle,angle=vulkan) Display type : ANGLE_VULKAN GL_VENDOR : Google Inc. (NVIDIA) GL_RENDERER : ANGLE (NVIDIA, V",
+   "log": [
+    "[4869:4869:1222/040527.873733:INFO:CONSOLE:0] \"WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost\", source: http://127.0.0.1:37787/vrm.html?gl (0)",
+    "[4869:4869:1222/040527.879592:INFO:CONSOLE:2115] \"THREE.THREE.WebGPURenderer: WebGL Device Lost:",
+    "[4869:4869:1222/040528.898661:INFO:CONSOLE:0] \"[.WebGL-0x274001a3800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels\", source: http://127.0.0.1:37787/vrm.html?gl (0)"
+   ],
+   "s": 2.8
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.1
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x35c001a4400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 3
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x1414001a6600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.8
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.9
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x3344001a2600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.7
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.8
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x2e74001a1a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.5
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.9
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x5d4001a3200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.8
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x2e24001a3800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.8
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.9
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x4cc001a3200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.8
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend.",
+    "[.WebGL-0x2ba4001a2600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "fallback",
+   "gpu": " Download Report to File Graphics Feature Status ======================= * Canvas: Hardware accelerated * Direct Rendering Display Compositor: Disabled * Compositing: Software only. Hardware acceleration disabled * Multiple Raster Threads: Disabled * OpenGL: Enabled * Rasterization: Hardware accelerated * Raw Draw: Disabled * Skia Graphite: Disabled * TreesInViz: Disabled * Video Decode: Hardware accelerated * Video Encode: Software only. Hardware acceleration disabled * Vulkan: Enabled * WebGL: Hardware accelerated but at reduced performance * WebGPU: Hardware accelerated but at reduced performance * WebGPU interop: Disabled * WebNN: Disabled Version Information =================== Data exported : 2026-12-22T04:06:02.024Z Chrome version : Chrome/153.0.8010.12 Operating system : Linux 6.6.159+ Software rendering list URL : https://chromium.googlesource.com/chromium/src/+/971a7443b0c9b0a9b2860529b33331b76077ec62/gpu/config/software_rendering_list.json Driver bug list URL : https://chromium.googlesource.com/chromium/src/+/971a7443b0c9b0a9b2860529b33331b76077ec62/gpu/config/gpu_driver_bug_list.json ANGLE commit id : a6bc9eff8444 2D graphics backend : Skia/153 9d07e5bad9e3e21da2426946e589daa647218271 Command Line : /root/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --ignore-gpu-blocklist --enable-gpu --enable-unsafe-webgpu --enable-features=Vulkan --use-angle=vulkan --disable-vulkan-surface --enable-logging --log-file=/tmp/chrome-4730-1797912358389.log --vmodule=*gpu*=1,*dawn*=1 --user-data-dir=/tmp/playwright_chromiumdev_profile-ujIhQY --remote-debugging-pipe --no-startup-window --noerrdialogs --ozone-platform=headless --ozone-override-screen-size=800,600 --flag-switches-begin --flag-switches-end --enable-unsafe-swiftshader Driver Information ================== Initialization time : 1582 In-process GPU : false Skia Backend : GaneshVulkan Passthrough Command Decoder : true Sandboxed : false GPU0 : VENDOR= 0x0000 [Google Inc. (NVIDIA)], DEVICE=0x0000 [ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA-580.82.7.0)], DRIVER_VENDOR=NVIDIA, DRIVER_VERSION=580.82.7.0 *ACTIVE* Optimus : false AMD switchable : false Pixel shader version : 3.00 Vertex shader version : 3.00 Max. MSAA samples : 8 Machine model name : Machine model version : GL implementation parts : (gl=egl-angle,angle=vulkan) Display type : ANGLE_VULKAN GL_VENDOR : Google Inc. (NVIDIA) GL_RENDERER : ANGLE (NVIDIA, V",
+   "log": [
+    "[6731:6731:1222/040600.168221:INFO:CONSOLE:2077] \"THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend.\", source: http://127.0.0.1:37787/node_modules/three/build/three.core.js (2077)",
+    "[6731:6731:1222/040600.250125:INFO:CONSOLE:0] \"[.WebGL-0x2ba4001a2600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels\", source: http://127.0.0.1:37787/vrm.html (0)"
+   ],
+   "s": 4.3
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x46c001a1a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 3
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "A valid external Instance reference no longer exists.",
+    "THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend.",
+    "[.WebGL-0x29fc001a3200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "fallback",
+   "gpu": " Download Report to File Graphics Feature Status ======================= * Canvas: Hardware accelerated * Direct Rendering Display Compositor: Disabled * Compositing: Software only. Hardware acceleration disabled * Multiple Raster Threads: Disabled * OpenGL: Enabled * Rasterization: Hardware accelerated * Raw Draw: Disabled * Skia Graphite: Disabled * TreesInViz: Disabled * Video Decode: Hardware accelerated * Video Encode: Software only. Hardware acceleration disabled * Vulkan: Enabled * WebGL: Hardware accelerated but at reduced performance * WebGPU: Hardware accelerated but at reduced performance * WebGPU interop: Disabled * WebNN: Disabled Version Information =================== Data exported : 2026-12-22T04:06:08.465Z Chrome version : Chrome/153.0.8010.12 Operating system : Linux 6.6.159+ Software rendering list URL : https://chromium.googlesource.com/chromium/src/+/971a7443b0c9b0a9b2860529b33331b76077ec62/gpu/config/software_rendering_list.json Driver bug list URL : https://chromium.googlesource.com/chromium/src/+/971a7443b0c9b0a9b2860529b33331b76077ec62/gpu/config/gpu_driver_bug_list.json ANGLE commit id : a6bc9eff8444 2D graphics backend : Skia/153 9d07e5bad9e3e21da2426946e589daa647218271 Command Line : /root/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --ignore-gpu-blocklist --enable-gpu --enable-unsafe-webgpu --enable-features=Vulkan --use-angle=vulkan --disable-vulkan-surface --enable-logging --log-file=/tmp/chrome-4730-1797912365627.log --vmodule=*gpu*=1,*dawn*=1 --user-data-dir=/tmp/playwright_chromiumdev_profile-2SOScD --remote-debugging-pipe --no-startup-window --noerrdialogs --ozone-platform=headless --ozone-override-screen-size=800,600 --flag-switches-begin --flag-switches-end --enable-unsafe-swiftshader Driver Information ================== Initialization time : 1711 In-process GPU : false Skia Backend : GaneshVulkan Passthrough Command Decoder : true Sandboxed : false GPU0 : VENDOR= 0x0000 [Google Inc. (NVIDIA)], DEVICE=0x0000 [ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA-580.82.7.0)], DRIVER_VENDOR=NVIDIA, DRIVER_VERSION=580.82.7.0 *ACTIVE* Optimus : false AMD switchable : false Pixel shader version : 3.00 Vertex shader version : 3.00 Max. MSAA samples : 8 Machine model name : Machine model version : GL implementation parts : (gl=egl-angle,angle=vulkan) Display type : ANGLE_VULKAN GL_VENDOR : Google Inc. (NVIDIA) GL_RENDERER : ANGLE (NVIDIA, V",
+   "log": [
+    "[7027:7027:1222/040607.568275:INFO:CONSOLE:2077] \"THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend.\", source: http://127.0.0.1:37787/node_modules/three/build/three.core.js (2077)",
+    "[7027:7027:1222/040607.606646:INFO:CONSOLE:0] \"[.WebGL-0x29fc001a3200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels\", source: http://127.0.0.1:37787/vrm.html (0)"
+   ],
+   "s": 3.7
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x1fc001a3800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.8
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.8
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x2d34001ae600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.8
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.6
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost",
+    "THREE.THREE.WebGPURenderer: WebGL Device Lost:\n\nMessage: Unknown reason",
+    "[.WebGL-0xb5c001a1400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+   ],
+   "page": {
+    "err": "Error: THREE.WebGLTextureUtils: Unsupported WebGL type: undefined\n    at WebGLTextureUtils._getTypedArrayType (http://127.0.0.1:37787/node_modules/three/build/three.webgpu.js:36744:9)\n    at WebGLTextureUtils.copyTextureToBuffer (http://127.0.0.1:37787/node_modules/three/build/three.webgpu.js:36685:31)\n    at WebGLBackend.copyTextureToBuffer (http://127.0.0.1:37787/node_modules/three/build/three.webgpu.js:38877:28)\n    at WebGPURenderer.readRenderTargetPixelsAsync (http://127.0.0.1:37787/node_modules/three/build/three.webgpu.js:27799:23)\n    at shot (http://127.0.0.1:37787/vrm.html?gl:10:128)\n"
+   },
+   "again": "nvidia turing",
+   "status": "error",
+   "gpu": " Download Report to File Graphics Feature Status ======================= * Canvas: Hardware accelerated * Direct Rendering Display Compositor: Disabled * Compositing: Software only. Hardware acceleration disabled * Multiple Raster Threads: Disabled * OpenGL: Enabled * Rasterization: Hardware accelerated * Raw Draw: Disabled * Skia Graphite: Disabled * TreesInViz: Disabled * Video Decode: Hardware accelerated * Video Encode: Software only. Hardware acceleration disabled * Vulkan: Enabled * WebGL: Hardware accelerated but at reduced performance * WebGPU: Hardware accelerated but at reduced performance * WebGPU interop: Disabled * WebNN: Disabled Version Information =================== Data exported : 2026-12-22T04:06:20.283Z Chrome version : Chrome/153.0.8010.12 Operating system : Linux 6.6.159+ Software rendering list URL : https://chromium.googlesource.com/chromium/src/+/971a7443b0c9b0a9b2860529b33331b76077ec62/gpu/config/software_rendering_list.json Driver bug list URL : https://chromium.googlesource.com/chromium/src/+/971a7443b0c9b0a9b2860529b33331b76077ec62/gpu/config/gpu_driver_bug_list.json ANGLE commit id : a6bc9eff8444 2D graphics backend : Skia/153 9d07e5bad9e3e21da2426946e589daa647218271 Command Line : /root/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --ignore-gpu-blocklist --enable-gpu --enable-unsafe-webgpu --enable-features=Vulkan --use-angle=vulkan --disable-vulkan-surface --enable-logging --log-file=/tmp/chrome-4730-1797912377305.log --vmodule=*gpu*=1,*dawn*=1 --user-data-dir=/tmp/playwright_chromiumdev_profile-BjDWt3 --remote-debugging-pipe --no-startup-window --noerrdialogs --ozone-platform=headless --ozone-override-screen-size=800,600 --flag-switches-begin --flag-switches-end --enable-unsafe-swiftshader Driver Information ================== Initialization time : 1603 In-process GPU : false Skia Backend : GaneshVulkan Passthrough Command Decoder : true Sandboxed : false GPU0 : VENDOR= 0x0000 [Google Inc. (NVIDIA)], DEVICE=0x0000 [ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA-580.82.7.0)], DRIVER_VENDOR=NVIDIA, DRIVER_VERSION=580.82.7.0 *ACTIVE* Optimus : false AMD switchable : false Pixel shader version : 3.00 Vertex shader version : 3.00 Max. MSAA samples : 8 Machine model name : Machine model version : GL implementation parts : (gl=egl-angle,angle=vulkan) Display type : ANGLE_VULKAN GL_VENDOR : Google Inc. (NVIDIA) GL_RENDERER : ANGLE (NVIDIA, V",
+   "log": [
+    "[7677:7677:1222/040619.226642:INFO:CONSOLE:0] \"WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost\", source: http://127.0.0.1:37787/vrm.html?gl (0)",
+    "[7677:7677:1222/040619.237759:INFO:CONSOLE:2115] \"THREE.THREE.WebGPURenderer: WebGL Device Lost:",
+    "[7677:7677:1222/040620.260926:INFO:CONSOLE:0] \"[.WebGL-0xb5c001a1400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels\", source: http://127.0.0.1:37787/vrm.html?gl (0)"
+   ],
+   "s": 3.6
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.9
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x2a8c00197800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.8
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.9
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0xb4001a7800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.8
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead.",
+    "PAGEERROR Cannot read properties of undefined (reading 'stack')",
+    "THREE.THREE.WebGPURenderer: WebGL Device Lost:\n\nMessage: Unknown reason",
+    "[.WebGL-0x33a400197200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+   ],
+   "status": "fail",
+   "err": "page.waitForFunction: Timeout 12000ms exceeded.",
+   "gpu": " Download Report to File Graphics Feature Status ======================= * Canvas: Hardware accelerated * Direct Rendering Display Compositor: Disabled * Compositing: Software only. Hardware acceleration disabled * Multiple Raster Threads: Disabled * OpenGL: Enabled * Rasterization: Hardware accelerated * Raw Draw: Disabled * Skia Graphite: Disabled * TreesInViz: Disabled * Video Decode: Hardware accelerated * Video Encode: Software only. Hardware acceleration disabled * Vulkan: Enabled * WebGL: Hardware accelerated but at reduced performance * WebGPU: Hardware accelerated but at reduced performance * WebGPU interop: Disabled * WebNN: Disabled Version Information =================== Data exported : 2026-12-22T04:06:44.764Z Chrome version : Chrome/153.0.8010.12 Operating system : Linux 6.6.159+ Software rendering list URL : https://chromium.googlesource.com/chromium/src/+/971a7443b0c9b0a9b2860529b33331b76077ec62/gpu/config/software_rendering_list.json Driver bug list URL : https://chromium.googlesource.com/chromium/src/+/971a7443b0c9b0a9b2860529b33331b76077ec62/gpu/config/gpu_driver_bug_list.json ANGLE commit id : a6bc9eff8444 2D graphics backend : Skia/153 9d07e5bad9e3e21da2426946e589daa647218271 Command Line : /root/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --ignore-gpu-blocklist --enable-gpu --enable-unsafe-webgpu --enable-features=Vulkan --use-angle=vulkan --disable-vulkan-surface --enable-logging --log-file=/tmp/chrome-4730-1797912390225.log --vmodule=*gpu*=1,*dawn*=1 --user-data-dir=/tmp/playwright_chromiumdev_profile-fQudzu --remote-debugging-pipe --no-startup-window --noerrdialogs --ozone-platform=headless --ozone-override-screen-size=800,600 --flag-switches-begin --flag-switches-end --enable-unsafe-swiftshader Driver Information ================== Initialization time : 1700 In-process GPU : false Skia Backend : GaneshVulkan Passthrough Command Decoder : true Sandboxed : false GPU0 : VENDOR= 0x0000 [Google Inc. (NVIDIA)], DEVICE=0x0000 [ANGLE (NVIDIA, Vulkan 1.4.312 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA-580.82.7.0)], DRIVER_VENDOR=NVIDIA, DRIVER_VERSION=580.82.7.0 *ACTIVE* Optimus : false AMD switchable : false Pixel shader version : 3.00 Vertex shader version : 3.00 Max. MSAA samples : 8 Machine model name : Machine model version : GL implementation parts : (gl=egl-angle,angle=vulkan) Display type : ANGLE_VULKAN GL_VENDOR : Google Inc. (NVIDIA) GL_RENDERER : ANGLE (NVIDIA, V",
+   "log": [
+    "[8453:8453:1222/040632.322722:INFO:CONSOLE:0] \"WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost\", source: http://127.0.0.1:37787/vrm.html?gl (0)",
+    "[8453:8453:1222/040632.589595:INFO:CONSOLE:2115] \"THREE.THREE.WebGPURenderer: WebGL Device Lost:",
+    "[8453:8453:1222/040633.612303:INFO:CONSOLE:0] \"[.WebGL-0x33a400197200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels\", source: http://127.0.0.1:37787/vrm.html?gl (0)"
+   ],
+   "s": 15.1
+  }
+ ]
+}

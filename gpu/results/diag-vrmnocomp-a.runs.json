@@ -1,0 +1,694 @@
+{
+ "group": "vrmnocomp",
+ "args": [
+  "--no-sandbox",
+  "--ignore-gpu-blocklist",
+  "--enable-gpu",
+  "--enable-unsafe-webgpu",
+  "--enable-features=Vulkan",
+  "--use-angle=vulkan",
+  "--disable-vulkan-surface",
+  "--disable-gpu-compositing"
+ ],
+ "sum": {
+  "webgpu:ok": 15,
+  "webgl2:ok": 15
+ },
+ "runs": [
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x15b4001a3200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.4
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.7
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x3cbc001a6600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.8
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.9
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x37a4001a4400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.9
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.8
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x327c001a2600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.8
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.8
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x2dcc00195a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.5
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.8
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x3d4001a1a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.9
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.9
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x1f4c001a3800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.8
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.9
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x2e14001a3200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.8
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 3.6
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x191c001a3200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.8
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.9
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x3b4c001a3800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.8
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.9
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x1f84001a3200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.7
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.4
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x282c001a3200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.9
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x3014001ae600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.8
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.8
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x1654001a3200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.8
+  },
+  {
+   "want": "webgpu",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgpu",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 1.9
+  },
+  {
+   "want": "webgl2",
+   "console": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "[.WebGL-0x46c001a3200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "THREE.TempNode: This module has been deprecated. Extend Node instead."
+   ],
+   "page": {
+    "be": "webgl2",
+    "colors": 23,
+    "jawDiffPx": 12864,
+    "mat": [
+     "MToonNodeMaterial"
+    ],
+    "expr": [
+     "eyeBlinkLeft",
+     "jawOpen"
+    ]
+   },
+   "again": "nvidia turing",
+   "status": "ok",
+   "s": 2.2
+  }
+ ]
+}
