@@ -1,0 +1,26 @@
+# 与本地相同的检查，在干净机器上跑：证明只靠仓库就能重建环境。不含 Colab（需要用户授权）。
+name: 本地检查
+on: [push, pull_request]
+permissions: {contents: read}
+jobs:
+  gpu-driver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 tests/test_gpu.py
+  starter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          pipx install uv
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libgl1 libegl1
+          # 装在仓库根目录：setup.sh 的 npm ci 会清空 starter/node_modules
+          npm i --no-save --no-package-lock --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - run: starter/setup.sh
+      - if: always()
+        run: tail -20 starter/out/blender.log

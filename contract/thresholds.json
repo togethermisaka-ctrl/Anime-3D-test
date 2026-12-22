@@ -1,0 +1,27 @@
+{
+  "$comment": "建模验收阈值，来源 docs/plan.md §4.6。修改必须单独提交并写理由，不许为了通过而放宽。长度单位 mm，按头高 220 mm 换算；角度单位度。",
+  "headHeightMm": 220,
+  "mesh": {
+    "degenerateFacesMax": 0,
+    "nonConvexQuadsMax": 0,
+    "interiorAngleLimitDeg": 178,
+    "interiorAngleOverLimitMax": 0
+  },
+  "intersection": {
+    "$comment": "按变形后坐标计算",
+    "selfMax": 0,
+    "hairFaceMax": 0,
+    "hairNeckMax": 0
+  },
+  "symmetryDiffMmMax": 0.05,
+  "faceCreaseRmsDeg": {"verticalMax": 5, "horizontalMax": 8},
+  "blinkSweep": {"step": 0.0125, "clearanceMmMin": 0.3, "addInbetweenBelowMm": 0.4},
+  "neckSeamMmLessThan": 0.5,
+  "hairSwingEdgeStretchMax": 1.3,
+  "shapeKeyOutsideRegionDisplacementMax": 0,
+  "silhouetteIoU": {
+    "$comment": "设计值【建议】，只证明大形对，不证明好看",
+    "frontVsPartsMin": 0.90,
+    "sideBackVsDesignMin": 0.85
+  }
+}
